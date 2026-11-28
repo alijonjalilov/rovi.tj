@@ -30,16 +30,20 @@ export type StageData = {
 };
 
 /* Детали разобранного микрофона: границы в процентах высоты exp.webp; i — номер подписи */
-const PARTS: { a: number; b: number; label?: number }[] = [
-  { a: 0, b: 19.5, label: 0 },
-  { a: 19.5, b: 26.5, label: 1 },
-  { a: 26.5, b: 34 },
-  { a: 34, b: 44.5, label: 2 },
-  { a: 44.5, b: 50.5, label: 3 },
-  { a: 50.5, b: 58.4 },
-  { a: 58.4, b: 93.5, label: 4 },
-  { a: 93.5, b: 100 },
+// sx — сужение детали по ширине, dx — сдвиг по горизонтали (% ширины):
+// подогнано под пропорции нового целого микрофона, чтобы при переходе контуры совпадали
+const PARTS: { a: number; b: number; label?: number; sx: number; dx: number }[] = [
+  { a: 0, b: 19.5, label: 0, sx: 1, dx: 0.5 },
+  { a: 19.5, b: 26.5, label: 1, sx: 1, dx: 0 },
+  { a: 26.5, b: 34, sx: 0.95, dx: 0 },
+  { a: 34, b: 44.5, label: 2, sx: 0.92, dx: 0 },
+  { a: 44.5, b: 50.5, label: 3, sx: 0.88, dx: 0 },
+  { a: 50.5, b: 58.4, sx: 0.85, dx: 0 },
+  { a: 58.4, b: 93.5, label: 4, sx: 0.82, dx: -4.1 },
+  { a: 93.5, b: 100, sx: 0.82, dx: 0.8 },
 ];
+/** Насколько детали прижаты друг к другу в собранном виде (подогнано под длину нового микрофона) */
+const SPREAD_ASSEMBLED = -0.241;
 
 const cl = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p: number, a: number, b: number) => cl((p - a) / (b - a));
@@ -266,11 +270,11 @@ export function StageClient({ data }: { data: StageData }) {
       const cy = (narrow ? mix(20, 8, e) : 0) + lift;
       mic.style.transform = `translate(calc(-50% + ${dx}px),calc(-50% + ${cy}vh)) rotate(${ang}deg) scale(${sc})`;
       asm.style.opacity = String(1 - seg(e, 0, 0.3));
-      const spread = mix(-0.32, 0.04, ease(e));
+      const spread = mix(SPREAD_ASSEMBLED, 0.04, ease(e));
       pEls.forEach((pe, i) => {
         const c = (PARTS[i].a + PARTS[i].b) / 200;
         pe.style.opacity = String(seg(e, 0, 0.3));
-        pe.style.transform = `translateY(${(c - 0.5) * spread * 100}%)`;
+        pe.style.transform = `translate(${PARTS[i].dx}%, ${(c - 0.5) * spread * 100}%) scaleX(${PARTS[i].sx})`;
       });
       const showL = e > 0.95 && p < 0.32;
       // Точка и линия стоят напротив детали; если тексты подписей налезают друг на друга,
