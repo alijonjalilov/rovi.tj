@@ -80,7 +80,7 @@ npm run build && npm run start
 | `ADMIN_PASSWORD` | да | Пароль администратора (длинный) |
 | `SESSION_SECRET` | да | Случайная строка от 32 символов для подписи сессий |
 | `NEXT_PUBLIC_SITE_URL` | желательно | Адрес сайта без `/` в конце (SEO, sitemap, ссылки в уведомлениях) |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | нет | Уведомления в Telegram |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | нет | Уведомления в Telegram (несколько чатов — через запятую) |
 | `RESEND_API_KEY`, `NOTIFY_EMAIL_FROM`, `NOTIFY_EMAIL_TO` | нет | Уведомления на почту через Resend |
 
 Сгенерировать `SESSION_SECRET`:
