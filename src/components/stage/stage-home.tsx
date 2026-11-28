@@ -40,6 +40,7 @@ const TEXTS = {
   finalTitle: "Ваш вечер — следующий",
   finalText: "Напишите дату и формат, отвечу в течение дня.",
   finalForm: "Заявка на сайте",
+  mine: "Уже оставили заявку? Посмотреть статус",
   hudScroll: "Крутите колесо",
   progress: "Разделы страницы",
   sceneStart: "Начало",
@@ -97,6 +98,7 @@ export async function StageHome({ locale, preview }: { locale: Locale; preview: 
       whatsapp: contactLinks.whatsapp,
       telegram: contactLinks.telegram,
       booking: lp(locale, "/booking"),
+      mine: lp(locale, "/z"),
       langs: LOCALES.map((l) => ({ code: l, short: LOCALE_LABELS[l].short, name: LOCALE_LABELS[l].name, href: lp(l, "/") })),
     },
   };

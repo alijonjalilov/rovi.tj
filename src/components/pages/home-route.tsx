@@ -5,6 +5,7 @@ import { StageHome } from "@/components/stage/stage-home";
 import { getAdminSession } from "@/lib/auth";
 import { getHomeDesign, isHomeDesign } from "@/lib/home-design";
 import type { Locale } from "@/i18n/config";
+import { MyBookingBanner } from "@/components/booking/my-booking-banner";
 
 export { homeMetadata };
 
@@ -28,7 +29,13 @@ export async function HomeRoute({
     preview = true;
   }
 
-  if (design === "stage") return <StageHome locale={locale} preview={preview} />;
+  if (design === "stage")
+    return (
+      <>
+        <StageHome locale={locale} preview={preview} />
+        <MyBookingBanner locale={locale} />
+      </>
+    );
 
   return (
     <>
@@ -38,6 +45,7 @@ export async function HomeRoute({
         <HomePage locale={locale} />
       </main>
       <SiteFooter locale={locale} />
+      <MyBookingBanner locale={locale} />
     </>
   );
 }

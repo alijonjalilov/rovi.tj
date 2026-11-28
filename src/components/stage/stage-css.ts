@@ -83,6 +83,8 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
 .stage .st.on{opacity:1;border-color:#fff}
 .stage .st h3{font-size:clamp(18px,2vw,26px);font-weight:700}
 .stage .st p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.stage .mine{display:inline-block;margin-top:16px;color:var(--mute);font-size:14px;text-underline-offset:4px}
+.stage .mine:hover{color:var(--ink)}
 .stage-root .snav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,14px)}
 .stage-root .logo{display:inline-flex;align-items:center;min-height:44px;font:800 18px var(--font-unbounded),var(--f-head);letter-spacing:.04em;color:var(--ink);text-decoration:none}
 .stage .T .thanks{color:var(--ink);font-weight:600;margin-top:6px}

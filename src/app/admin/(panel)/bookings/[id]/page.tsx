@@ -9,6 +9,10 @@ import { StatusBadge } from "@/components/admin/status-badge";
 import { BookingActions } from "@/components/admin/booking-actions";
 import { conflictMessage, eventWindow, findConflicts, formatWindow } from "@/lib/booking/schedule";
 import { loadConfirmedOn, toScheduleItem } from "@/lib/booking/schedule-db";
+import { DepositPanel } from "@/components/admin/deposit-panel";
+import { DEPOSIT, bookingPagePath, depositState, dushanbeDateTime, waDigits } from "@/lib/deposit";
+import { siteUrl } from "@/lib/site";
+import { isLocale } from "@/i18n/config";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Заявка" };
@@ -47,6 +51,15 @@ export default async function BookingDetailPage({ params }: Props) {
     { label: "Язык второго ведущего", value: b.language },
     { label: "Язык сайта", value: ({ en: "Английский", tg: "Таджикский" } as Record<string, string>)[(b.answers as { locale?: string } | null)?.locale ?? ""] ?? "Русский" },
   ];
+
+  // Ссылка клиента — на языке, с которого он оформлял заявку
+  const storedLocale = (b.answers as { locale?: string } | null)?.locale;
+  const clientLocale = isLocale(storedLocale) ? storedLocale : "ru";
+  const fmt = (d: Date | null) => {
+    if (!d) return undefined;
+    const x = dushanbeDateTime(d);
+    return `${x.date} в ${x.time}`;
+  };
 
   return (
     <div className="space-y-6">
@@ -147,6 +160,23 @@ export default async function BookingDetailPage({ params }: Props) {
               )}
             </ul>
           </section>
+
+          <DepositPanel
+            id={b.id}
+            number={b.number}
+            state={depositState(b.depositState)}
+            amount={b.depositAmount}
+            times={{
+              requested: fmt(b.depositRequestedAt),
+              sent: fmt(b.depositSentAt),
+              paid: fmt(b.depositPaidAt),
+              refunded: fmt(b.depositRefundedAt),
+            }}
+            clientName={b.clientName}
+            clientWa={waDigits(b.whatsapp || b.phone)}
+            pageUrl={`${siteUrl()}${bookingPagePath(clientLocale, b.publicToken)}`}
+            depositPhone={DEPOSIT.phone}
+          />
 
           <BookingActions id={b.id} status={b.status} adminNote={b.adminNote ?? ""} deleted={b.deletedAt !== null} />
         </div>

@@ -78,6 +78,18 @@ model Booking {
   /// Внутренняя заметка администратора
   adminNote  String?
 
+  /// Секретная часть личной ссылки клиента на заявку (/z/<token>)
+  publicToken String @unique @default(uuid())
+
+  // Депозит: сумму и статус выставляет администратор после разговора с клиентом.
+  // depositState: REQUESTED (ждём перевод) → CLIENT_SENT (клиент отметил перевод) → PAID; REFUNDED — возвращён
+  depositAmount      Int?
+  depositState       String?
+  depositRequestedAt DateTime?
+  depositSentAt      DateTime?
+  depositPaidAt      DateTime?
+  depositRefundedAt  DateTime?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   /// Когда заявку переместили в корзину (null — заявка не удалена)

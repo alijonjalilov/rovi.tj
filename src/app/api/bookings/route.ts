@@ -83,7 +83,7 @@ export async function POST(request: Request) {
         extraPhones,
         comment: nullIfEmpty(contact.comment),
       },
-      select: { id: true, number: true },
+      select: { id: true, number: true, publicToken: true },
     });
 
     // Проверяем, не занят ли ведущий в это время (ошибка проверки не мешает заявке)
@@ -116,7 +116,7 @@ export async function POST(request: Request) {
       siteLocale,
     }).catch((e) => console.error("[notifications]", e));
 
-    return NextResponse.json({ ok: true, number: booking.number }, { status: 201 });
+    return NextResponse.json({ ok: true, number: booking.number, token: booking.publicToken }, { status: 201 });
   } catch (error) {
     console.error("[bookings] Ошибка сохранения заявки:", error);
     return NextResponse.json(

@@ -26,7 +26,7 @@ export type StageData = {
   steps: { title: string; text: string }[];
   stats: { subtitle: string; items: { n: number; inf: boolean; label: string }[] };
   clients: { slug: string; name: string; alt: string; ratio: number; round: boolean }[];
-  links: { home: string; whatsapp: string; telegram: string; booking: string; langs: { code: string; short: string; name: string; href: string }[] };
+  links: { home: string; whatsapp: string; telegram: string; booking: string; mine: string; langs: { code: string; short: string; name: string; href: string }[] };
 };
 
 /* Детали разобранного микрофона: границы в процентах высоты exp.webp; i — номер подписи */
@@ -620,6 +620,9 @@ export function StageClient({ data }: { data: StageData }) {
               {tx.finalForm}
             </a>
           </div>
+          <a className="mine" href={data.links.mine}>
+            {tx.mine}
+          </a>
         </div>
       </main>
 

@@ -19,7 +19,7 @@ import {
 import { EVENT_TYPE_BY_KEY } from "@/lib/booking/event-types";
 import type { Answers, AnswerValue, EventTypeKey, Question } from "@/lib/booking/types";
 import type { ContactInput } from "@/lib/booking/validation";
-import { site, features } from "@/content/site";
+import { site } from "@/content/site";
 import { lp, type Locale } from "@/i18n/config";
 import { t } from "@/i18n/t";
 import { localizeQuestion } from "@/lib/booking/localize";
@@ -28,6 +28,7 @@ import { QuestionField } from "./question-field";
 import { SummaryStep } from "./summary-step";
 import { CONTACT_FORM_ID, ContactStep } from "./contact-step";
 import { LanguageSwitch } from "@/components/language-switch";
+import { rememberBooking } from "@/lib/my-bookings";
 
 type StepKey = "type" | "summary" | "contact" | `q:${string}`;
 
@@ -99,6 +100,8 @@ export function BookingWizard({
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
   const [serverError, setServerError] = useState<string | null>(null);
   const [clientName, setClientName] = useState("");
+  const [saved, setSaved] = useState<{ token: string; number: number } | null>(null);
+  const [copied, setCopied] = useState(false);
   const [restored, setRestored] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -275,12 +278,18 @@ export function BookingWizard({
       const data = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
         number?: number;
+        token?: string;
         message?: string;
         fieldErrors?: Record<string, string>;
       };
       if (res.ok && data.ok) {
         writeDraft(null);
         setClientName(contact.name.trim());
+        if (data.token && data.number) {
+          // Личная ссылка на заявку: статус и депозит. Браузер её запоминает.
+          rememberBooking(data.token, data.number);
+          setSaved({ token: data.token, number: data.number });
+        }
         setStatus("success");
         return;
       }
@@ -321,12 +330,15 @@ export function BookingWizard({
               "Мы свяжемся с вами в ближайшее время, чтобы обсудить детали и подтвердить бронирование. Пожалуйста, ожидайте нашего звонка.",
             )}
           </p>
+          {saved && <SavedLink locale={locale} saved={saved} copied={copied} onCopied={() => setCopied(true)} />}
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link href={lp(locale, "/")} className="btn btn-primary">
+            {saved && (
+              <Link href={lp(locale, `/z/${saved.token}`)} className="btn btn-primary">
+                {tr("Открыть мою заявку")}
+              </Link>
+            )}
+            <Link href={lp(locale, "/")} className={saved ? "btn btn-outline" : "btn btn-primary"}>
               {tr("На главную")}
-            </Link>
-            <Link href={lp(locale, features.portfolio ? "/portfolio" : "/events")} className="btn btn-outline">
-              {tr(features.portfolio ? "Посмотреть работы" : "Посмотреть форматы")}
             </Link>
           </div>
         </motion.div>
@@ -531,6 +543,58 @@ function Shell({
       <main id="main" className="bw-main mx-auto flex w-full max-w-3xl flex-1 flex-col px-5 pt-8 pb-0 md:pt-14 md:pb-16">
         {children}
       </main>
+    </div>
+  );
+}
+
+/** После отправки: личная ссылка на заявку — скопировать или сохранить себе в мессенджер. */
+function SavedLink({
+  locale,
+  saved,
+  copied,
+  onCopied,
+}: {
+  locale: Locale;
+  saved: { token: string; number: number };
+  copied: boolean;
+  onCopied: () => void;
+}) {
+  const tr = (s: string, v?: Record<string, string | number>) => t(locale, s, v);
+  const url = typeof window === "undefined" ? "" : `${window.location.origin}${lp(locale, `/z/${saved.token}`)}`;
+  const text = tr("Моя заявка №{n} на rovi.tj: {url}", { n: saved.number, url });
+  return (
+    <div className="mt-6 rounded-2xl border border-line px-5 py-4 md:px-6 md:py-5">
+      <p className="text-lg font-medium">{tr("Заявка №{n}", { n: saved.number })}</p>
+      <p className="mt-1 text-muted">
+        {tr("Сохраните ссылку на заявку: по ней можно в любой момент посмотреть статус и оплатить депозит.")}
+      </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          className="btn btn-outline"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(url);
+              onCopied();
+            } catch {
+              /* браузер не дал скопировать — есть кнопки ниже */
+            }
+          }}
+        >
+          {copied ? tr("Скопировано") : tr("Скопировать ссылку")}
+        </button>
+        <a className="btn btn-outline" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer">
+          {tr("В WhatsApp")}
+        </a>
+        <a
+          className="btn btn-outline"
+          href={`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(tr("Моя заявка №{n} на rovi.tj", { n: saved.number }))}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {tr("В Telegram")}
+        </a>
+      </div>
     </div>
   );
 }

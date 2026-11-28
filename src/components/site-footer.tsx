@@ -81,6 +81,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </p>
           <p className="flex gap-6">
             <span>{tr(site.city)}</span>
+            <Link href={lp(locale, "/z")} rel="nofollow" className="hover:text-brass">
+              {tr("Моя заявка")}
+            </Link>
             {/* Вход в админ-панель: незаметная ссылка для владельца сайта */}
             <Link href="/admin" rel="nofollow" className="hover:text-brass">
               {tr("Вход")}
