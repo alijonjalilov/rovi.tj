@@ -9,6 +9,7 @@ import { conflictMessage, findConflicts } from "@/lib/booking/schedule";
 import { loadConfirmedOn, scheduleSelect, toScheduleItem } from "@/lib/booking/schedule-db";
 import { cn } from "@/lib/utils";
 import { TrashLink } from "@/components/admin/trash-link";
+import { AutoRefresh } from "@/components/admin/auto-refresh";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Заявки" };
@@ -166,6 +167,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
 
   return (
     <div className="space-y-8">
+      <AutoRefresh seconds={30} />
       <div className="flex items-center justify-between gap-4">
         <h1 className="font-display text-3xl font-light tracking-tight">Заявки</h1>
         <TrashLink count={trashCount} />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { lp, type Locale } from "@/i18n/config";
 import { t } from "@/i18n/t";
 import type { ClientStage } from "@/lib/deposit";
@@ -10,7 +11,7 @@ export type MyBookingData = {
   locale: Locale;
   /** Личная ссылка (полный доступ). Пусто — заявку открыли только по номеру */
   token?: string;
-  /** Куда отправлять «Да, перевёл(а)» */
+  /** Куда отправлять «Да, перевёл(а)»; GET по этому же адресу — текущий этап */
   actionUrl: string;
   number: number;
   stage: ClientStage;
@@ -198,6 +199,36 @@ export function SaveLink({ locale, number, url }: { locale: Locale; number: numb
 export function MyBooking(d: MyBookingData) {
   const tr = (s: string, v?: Record<string, string | number>) => t(d.locale, s, v);
   const [stage, setStage] = useState<ClientStage>(d.stage);
+  const router = useRouter();
+
+  // Новые данные с сервера (после обновления) — показываем их
+  useEffect(() => setStage(d.stage), [d.stage]);
+
+  // Статус обновляется сам: страница проверяет заявку каждые 10 секунд,
+  // а также сразу, когда клиент возвращается на вкладку (например, из приложения банка)
+  useEffect(() => {
+    let stop = false;
+    async function check() {
+      if (stop || document.visibilityState !== "visible") return;
+      try {
+        const r = await fetch(d.actionUrl, { cache: "no-store" });
+        if (!r.ok) return;
+        const x = (await r.json()) as { stage?: ClientStage; amount?: number | null };
+        if (stop || !x.stage) return;
+        if (x.stage !== stage || (x.amount ?? null) !== d.amount) router.refresh();
+      } catch {
+        /* нет сети — попробуем в следующий раз */
+      }
+    }
+    const timer = setInterval(check, 10_000);
+    const onVisible = () => check();
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      stop = true;
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [d.actionUrl, d.amount, stage, router]);
 
   // Запоминаем заявку в этом браузере — на главной появится «Ваша заявка №…»
   useEffect(() => {

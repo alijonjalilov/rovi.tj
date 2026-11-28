@@ -10,6 +10,7 @@ import { BookingActions } from "@/components/admin/booking-actions";
 import { conflictMessage, eventWindow, findConflicts, formatWindow } from "@/lib/booking/schedule";
 import { loadConfirmedOn, toScheduleItem } from "@/lib/booking/schedule-db";
 import { DepositPanel } from "@/components/admin/deposit-panel";
+import { AutoRefresh } from "@/components/admin/auto-refresh";
 import { DEPOSIT, DEPOSIT_VIA, bookingPagePath, depositState, dushanbeDateTime, isDepositVia, waDigits } from "@/lib/deposit";
 import { siteUrl } from "@/lib/site";
 import { isLocale } from "@/i18n/config";
@@ -63,6 +64,7 @@ export default async function BookingDetailPage({ params }: Props) {
 
   return (
     <div className="space-y-6">
+      <AutoRefresh />
       <Link href="/admin" className="inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
         <ArrowLeft aria-hidden className="size-4" /> Все заявки
       </Link>

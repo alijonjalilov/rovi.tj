@@ -22,7 +22,10 @@ export async function GET(_req: Request, { params }: Ctx) {
   const { token } = await params;
   const b = await load(token);
   if (!b) return NextResponse.json({ ok: false }, { status: 404 });
-  return NextResponse.json({ ok: true, number: b.number, stage: clientStage(b) });
+  return NextResponse.json(
+    { ok: true, number: b.number, stage: clientStage(b), amount: b.depositAmount },
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }
 
 /** Клиент отмечает, что перевёл депозит. */
