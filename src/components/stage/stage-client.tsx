@@ -42,6 +42,17 @@ const PARTS: { a: number; b: number; label?: number; sx: number; dx: number }[] 
   { a: 58.4, b: 93.5, label: 4, sx: 0.82, dx: -4.1 },
   { a: 93.5, b: 100, sx: 0.82, dx: 0.8 },
 ];
+/** Сцены на шкале справа: где начинаются и куда переходить по нажатию */
+const SCENES: { at: number; go: number; label: string }[] = [
+  { at: 0, go: 0, label: "sceneStart" },
+  { at: 0.1, go: 0.2, label: "partsTitle" },
+  { at: 0.34, go: 0.39, label: "statsTitle" },
+  { at: 0.44, go: 0.47, label: "sceneFormats" },
+  { at: 0.68, go: 0.7, label: "trustTitle" },
+  { at: 0.78, go: 0.8, label: "processKicker" },
+  { at: 0.91, go: 0.96, label: "finalTitle" },
+];
+
 /** Насколько детали прижаты друг к другу в собранном виде (подогнано под длину нового микрофона) */
 const SPREAD_ASSEMBLED = -0.241;
 
@@ -210,9 +221,15 @@ export function StageClient({ data }: { data: StageData }) {
     const asm = $(".asm");
     const fpanel = $(".F");
     const vwrap = $(".venues");
-    const pct = $("[data-pct]");
-    const pbar = $("[data-pbar]");
-    const hudtxt = $("[data-hudtxt]");
+    const prog = $(".prog");
+    const progFill = $(".prog-fill");
+    const progDot = $(".prog-dot");
+    const progHint = $(".prog-hint");
+    const ticks = $$<HTMLButtonElement>(".prog-tick");
+    const onTick = (e: Event) => {
+      T = +(e.currentTarget as HTMLElement).dataset.goTo!;
+    };
+    ticks.forEach((b) => b.addEventListener("click", onTick));
     const fcount = $("[data-fcount]");
     const ftitle = $("[data-ftitle]");
     const ftext = $("[data-ftext]");
@@ -240,9 +257,11 @@ export function StageClient({ data }: { data: StageData }) {
       const narrow = innerWidth < 760;
       const H = innerHeight;
       const W = innerWidth;
-      pct.textContent = Math.round(p * 100) + " %";
-      pbar.style.width = p * 100 + "%";
-      hudtxt.textContent = p > 0.97 ? tx.hudEnd : tx.hudScroll;
+      prog.dataset.p = String(Math.round(p * 1000) / 1000);
+      progFill.style.height = p * 100 + "%";
+      progDot.style.top = p * 100 + "%";
+      progHint.style.opacity = String(1 - seg(p, 0.005, 0.03));
+      ticks.forEach((b) => b.classList.toggle("on", p >= +b.dataset.goTo! - 0.001));
 
       // Разборка микрофона: 0.12–0.20 раскрывается, 0.29–0.335 собирается
       const e = Math.min(seg(p, 0.12, 0.2), 1 - seg(p, 0.29, 0.335));
@@ -411,6 +430,7 @@ export function StageClient({ data }: { data: StageData }) {
       upBtn.removeEventListener("click", onUp);
       downBtn.removeEventListener("click", onDown);
       goers.forEach((a) => a.removeEventListener("click", onGo));
+      ticks.forEach((b) => b.removeEventListener("click", onTick));
       orbs.forEach((o) => {
         o.removeEventListener("pointerenter", onOrbEnter);
         o.removeEventListener("pointerleave", onOrbLeave);
@@ -622,13 +642,28 @@ export function StageClient({ data }: { data: StageData }) {
           ↓
         </button>
       </div>
-      <div className="hud" aria-hidden>
-        <b data-pct>0 %</b>
-        <span className="bar">
-          <i data-pbar />
+      {/* Шкала пути справа посередине: где мы сейчас, сколько пройдено и что впереди */}
+      <nav className="prog" aria-label={tx.progress} data-p="0">
+        <div className="prog-track">
+          <i className="prog-fill" />
+          {SCENES.map((sc) => (
+            <button
+              key={sc.at}
+              type="button"
+              className="prog-tick"
+              style={{ top: `${sc.at * 100}%` }}
+              data-go-to={sc.go}
+              aria-label={tx[sc.label]}
+            >
+              <span className="prog-name">{tx[sc.label]}</span>
+            </button>
+          ))}
+          <i className="prog-dot" />
+        </div>
+        <span className="prog-hint" aria-hidden>
+          {tx.hudScroll} ↓
         </span>
-        <span data-hudtxt>{tx.hudScroll}</span>
-      </div>
+      </nav>
       {data.preview && <p className="spreview">Предпросмотр — этот дизайн видите только вы</p>}
     </div>
   );

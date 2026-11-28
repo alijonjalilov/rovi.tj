@@ -592,4 +592,7 @@ export const en: Record<string, string> = {
   "Логотип {name} — клиент ведущего Субхона Джалилова": "{name} logo — a client of host Subhon Jalilov",
   "Микрофон ведущего Субхона Джалилова": "Microphone of host Subhon Jalilov",
   "Площадка: {title}, Душанбе": "Venue: {title}, Dushanbe",
+  "Разделы страницы": "Page sections",
+  "Начало": "Start",
+  "Форматы мероприятий": "Event formats",
 };

@@ -44,7 +44,7 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
 .stage .F h2{font-size:clamp(24px,2.7vw,40px);overflow-wrap:anywhere}
 .stage .T h2{font-size:clamp(26px,3vw,44px)}
 .stage .kicker{display:block;color:var(--silver);font-weight:600;margin-bottom:14px}
-.stage h1 .kicker{font:600 16px/1.4 var(--f-body);letter-spacing:0}
+.stage h1 .kicker{font-size:16px;font-weight:600;line-height:1.4;font-family:var(--f-body);letter-spacing:0}
 .stage .seo-note{font-size:14px!important;margin-top:16px!important;max-width:34ch}
 .stage h1{font-size:clamp(34px,5vw,72px);font-weight:800}
 .stage h2{font-size:clamp(28px,3.6vw,50px);font-weight:700}
@@ -98,11 +98,17 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
 .stage-root .lang-list a[aria-current]::after{content:"✓";margin-left:auto;padding-left:12px}
 .stage-root .arrows{position:fixed;right:max(4vw,14px);bottom:14px;z-index:20;display:flex;gap:8px}
 .stage-root .arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.6);color:#fff;font-size:18px;cursor:pointer}
-.stage-root .hud{position:fixed;left:max(4vw,14px);bottom:18px;z-index:20;font:600 13px var(--f-body);color:var(--mute);display:flex;gap:14px;align-items:center}
-.stage-root .hud b{font:700 15px var(--f-head);color:var(--ink);min-width:3.2em}
-.stage-root .bar{width:90px;height:2px;background:var(--line);overflow:hidden}
-.stage-root .bar i{display:block;height:100%;width:0;background:#fff}
 .stage-root .spreview{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:30;margin:0;padding:6px 14px;border-radius:999px;background:#c9a66b;color:#1e1a2b;font:600 13px var(--f-body);white-space:nowrap}
+.stage-root .prog{position:fixed;right:max(2.4vw,14px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:14px}
+.stage-root .prog-track{position:relative;width:2px;height:min(170px,24vh);background:rgba(255,255,255,.18);border-radius:2px}
+.stage-root .prog-fill{position:absolute;left:0;top:0;width:100%;height:0;background:#fff;border-radius:2px}
+.stage-root .prog-dot{position:absolute;left:50%;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15);pointer-events:none}
+.stage-root .prog-tick{position:absolute;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;padding:0;border:0;background:none;cursor:pointer}
+.stage-root .prog-tick::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:2px;margin:-1px 0 0 -4px;background:rgba(255,255,255,.35)}
+.stage-root .prog-tick.on::before{background:#fff}
+.stage-root .prog-name{position:absolute;right:26px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.85);border:1px solid var(--line);font:600 12px var(--f-body);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .2s}
+.stage-root .prog-tick:hover .prog-name,.stage-root .prog-tick:focus-visible .prog-name{opacity:1}
+.stage-root .prog-hint{writing-mode:vertical-rl;font:600 12px var(--f-body);color:var(--mute);letter-spacing:.02em}
 @media(max-width:760px){
  .stage .micbox{height:54vh}
  .stage .halo{top:68%}
@@ -120,8 +126,8 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
  .stage .st{padding:8px 0 8px 16px}
  .stage .st:not(.cur) p{display:none}
  .stage-root .arrows{top:60px;bottom:auto;right:16px;flex-direction:column}
+ .stage-root .prog{right:6px}.stage-root .prog-track{height:110px}.stage-root .prog-hint{display:none}
  .stage-root .arrows button{width:38px;height:38px}
- .stage-root .hud{top:0;bottom:auto;left:0;right:0}.stage-root .hud b,.stage-root .hud span:last-child{display:none}.stage-root .bar{width:100%}
  .stage-root .snav .sbtn{padding:0 14px;font-size:14px}
  .stage-root .snav-r{gap:4px}
  .stage-root .globe{width:40px;height:40px}
