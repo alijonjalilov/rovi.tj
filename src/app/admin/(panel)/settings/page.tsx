@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { SECTIONS, type SectionKey } from "@/lib/content/sections";
 import { getSectionValue } from "@/lib/content/store";
+import { isSiteClosed } from "@/lib/site-settings";
+import { SiteLock } from "@/components/admin/site-switch";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Настройки сайта" };
@@ -9,7 +11,7 @@ const fmt = (d: Date) => d.toLocaleString("ru-RU", { timeZone: "Asia/Dushanbe", 
 
 export default async function SettingsPage() {
   const keys = Object.keys(SECTIONS) as SectionKey[];
-  const info = await Promise.all(keys.map((k) => getSectionValue(k)));
+  const [info, closed] = await Promise.all([Promise.all(keys.map((k) => getSectionValue(k))), isSiteClosed()]);
   const design = {
     href: "/admin/design",
     title: "Дизайн главной страницы",
@@ -17,12 +19,15 @@ export default async function SettingsPage() {
   };
   return (
     <div className="space-y-8">
+      <div className="flex items-start justify-between gap-6">
       <div>
         <h1 className="font-display text-3xl font-light tracking-tight">Настройки сайта</h1>
         <p className="mt-2 max-w-2xl text-muted">
           Тексты и вопросы сайта на трёх языках. Изменения появляются на сайте сразу после сохранения. Если что-то пошло не так — в
           каждом разделе можно вернуть предыдущую версию.
         </p>
+      </div>
+        <SiteLock closed={closed} />
       </div>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <li>

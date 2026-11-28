@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import { LogoutButton } from "@/components/admin/logout-button";
 import { site } from "@/content/site";
-import { SiteSwitch } from "@/components/admin/site-switch";
+import { SiteStatus } from "@/components/admin/site-switch";
 import { isSiteClosed } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
@@ -33,10 +33,7 @@ export default async function AdminPanelLayout({ children }: { children: React.R
             </Link>
           </div>
           <div className="flex items-center gap-3 text-sm">
-            <SiteSwitch closed={closed} />
-            <Link href="/" className="hidden text-muted hover:text-ink sm:inline">
-              На сайт
-            </Link>
+            <SiteStatus closed={closed} />
             <LogoutButton />
           </div>
         </div>
