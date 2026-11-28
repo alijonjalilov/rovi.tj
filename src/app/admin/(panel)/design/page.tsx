@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getHomeDesign, getStageStats, getVenueVersions, VENUE_SLOTS, venuePhotoUrl } from "@/lib/home-design";
 import { getEventCategory } from "@/content/events";
 import { DesignSwitch, StatsForm, VenueUploader } from "@/components/admin/design-settings";
@@ -15,6 +16,12 @@ export default async function DesignPage() {
 
   return (
     <div className="space-y-8">
+      <p className="text-sm text-muted">
+        <Link href="/admin/settings" className="hover:text-ink">
+          Настройки сайта
+        </Link>{" "}
+        / Дизайн
+      </p>
       <h1 className="font-display text-3xl font-light tracking-tight">Дизайн главной страницы</h1>
 
       <section aria-labelledby="d-design" className="rounded-2xl bg-white p-6 md:p-8">

@@ -8,6 +8,7 @@ import { BookingList } from "@/components/admin/booking-list";
 import { conflictMessage, findConflicts } from "@/lib/booking/schedule";
 import { loadConfirmedOn, scheduleSelect, toScheduleItem } from "@/lib/booking/schedule-db";
 import { cn } from "@/lib/utils";
+import { TrashLink } from "@/components/admin/trash-link";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Заявки" };
@@ -138,6 +139,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
   const where = buildWhere(f);
 
   const data = await loadDashboard(f, where);
+  const trashCount = await prisma.booking.count({ where: { deletedAt: { not: null } } }).catch(() => 0);
   if (!data) {
     return (
         <div role="alert" className="rounded-3xl border border-danger/30 bg-white p-8">
@@ -164,7 +166,10 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
 
   return (
     <div className="space-y-8">
-      <h1 className="font-display text-3xl font-light tracking-tight">Заявки</h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="font-display text-3xl font-light tracking-tight">Заявки</h1>
+        <TrashLink count={trashCount} />
+      </div>
 
       <section aria-label="Статистика" className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
         {stats.map((s) => {

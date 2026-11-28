@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
-import { prisma } from "@/lib/db";
 import { LogoutButton } from "@/components/admin/logout-button";
 import { site } from "@/content/site";
 import { SiteSwitch } from "@/components/admin/site-switch";
@@ -12,10 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminPanelLayout({ children }: { children: React.ReactNode }) {
   const session = await getAdminSession();
   if (!session) redirect("/admin/login");
-  const [trashCount, closed] = await Promise.all([
-    prisma.booking.count({ where: { deletedAt: { not: null } } }).catch(() => 0),
-    isSiteClosed(),
-  ]);
+  const closed = await isSiteClosed();
 
   return (
     <>
@@ -32,14 +28,8 @@ export default async function AdminPanelLayout({ children }: { children: React.R
             <Link href="/admin/calendar" className="text-sm text-muted hover:text-ink">
               Календарь
             </Link>
-            <Link href="/admin/design" className="text-sm text-muted hover:text-ink">
-              Дизайн
-            </Link>
             <Link href="/admin/settings" className="text-sm text-muted hover:text-ink">
               Настройки сайта
-            </Link>
-            <Link href="/admin/trash" className="text-sm text-muted hover:text-ink">
-              Корзина{trashCount > 0 ? ` (${trashCount})` : ""}
             </Link>
           </div>
           <div className="flex items-center gap-3 text-sm">

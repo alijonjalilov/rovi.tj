@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { formatDateRu } from "@/lib/booking/engine";
 import { BookingList } from "@/components/admin/booking-list";
@@ -41,7 +42,13 @@ export default async function TrashPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-light tracking-tight">Корзина</h1>
+          <p className="text-sm text-muted">
+            <Link href="/admin" className="hover:text-ink">
+              Заявки
+            </Link>{" "}
+            / Корзина
+          </p>
+          <h1 className="mt-1 font-display text-3xl font-light tracking-tight">Корзина</h1>
           <p className="mt-2 text-muted">
             Удалённые заявки хранятся здесь, пока вы не удалите их навсегда. Их можно восстановить — они вернутся в список со
             всеми ответами.
