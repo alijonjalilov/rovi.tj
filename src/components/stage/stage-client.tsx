@@ -117,9 +117,9 @@ export function StageClient({ data }: { data: StageData }) {
     html.classList.add("stage-lock");
 
     let T = 0;
-    // Темп: вся страница ≈ 8 экранов прокрутки; один «щелчок» колеса заметно двигает сцену,
-    // а резкий рывок колесом или тачпадом не перескакивает через несколько сцен
-    const LEN = 8;
+    // Темп как у rüpal.de, но короче: вся страница ≈ 20 экранов прокрутки
+    // (около 180 щелчков колеса). Рывок колесом не перескакивает через сцены.
+    const LEN = 20;
     const MAX_STEP = 110; // px за одно событие колеса
     const push = (d: number) => {
       T = cl(T + d);
@@ -381,8 +381,13 @@ export function StageClient({ data }: { data: StageData }) {
       o.addEventListener("pointerleave", onOrbLeave);
     });
 
-    function tick() {
-      cur = cur + (T - cur) * 0.07;
+    // Плавность как у rüpal.de: сцена догоняет колесо примерно за 0,1–0,3 секунды,
+    // одинаково при любой частоте кадров экрана
+    let last = performance.now();
+    function tick(now: number) {
+      const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
+      last = now;
+      cur = cur + (T - cur) * (1 - Math.exp(-dt * 9));
       if (Math.abs(T - cur) < 0.0003) cur = T;
       render(cur);
       raf = requestAnimationFrame(tick);
