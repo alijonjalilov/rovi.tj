@@ -13,6 +13,16 @@ export const MY_BOOKING_CSS = `
 .mb-logo span:first-child{opacity:.4}
 .mb[data-locale="tg"] .mb-logo span:last-child{font-family:var(--f-head)}
 .mb-main{max-width:560px;margin:0 auto;padding:18px max(4vw,16px) 64px;display:grid;gap:18px}
+.mb-wide{max-width:1180px}
+.mb-cols{display:grid;gap:28px;align-items:start}
+.mb-col-l{display:grid;gap:18px}
+.mb-col-r{border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.025);padding:22px}
+.mb-col-r h2{font-size:20px;margin-bottom:6px}
+.mb-col-r h3{font-size:16px;margin:22px 0 4px}
+.mb-col-r .mb-facts div{padding:8px 0}.mb-col-r .mb-facts dd{max-width:60%;overflow-wrap:anywhere}
+.mb-col-r .mb-help{margin-top:16px}
+.mb-date{margin-top:6px;color:var(--silver,#cfcfcf);font-size:18px}
+@media(min-width:900px){.mb-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}.mb-col-r{position:sticky;top:16px;max-height:calc(100svh - 32px);overflow:auto}}
 .mb-num{color:var(--mute);font-size:14px}
 .mb-main h1{font-size:clamp(26px,6vw,34px);margin-top:4px}
 .mb-facts{display:grid;gap:0;font-size:15px}

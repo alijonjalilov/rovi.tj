@@ -673,4 +673,7 @@ export const en: Record<string, string> = {
   "Выберите, через что вы перевели. Мы проверим поступление, и статус заявки сменится на «Депозит оплачен».": "Choose how you sent it. We'll check the payment and the status will change to “Deposit paid”.",
   "Да, через Алиф": "Yes, via Alif",
   "Да, через Душанбе Сити": "Yes, via Dushanbe City",
+  "Имя": "Name",
+  "Комментарий": "Comment",
+  "Чтобы что-то изменить в заявке, напишите нам в WhatsApp.": "To change anything in your request, message us on WhatsApp.",
 };

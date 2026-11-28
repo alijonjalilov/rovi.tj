@@ -9,7 +9,8 @@ import { t } from "@/i18n/t";
 import { contactLinks } from "@/content/site";
 import { siteUrl } from "@/lib/site";
 import { EVENT_TYPE_BY_KEY } from "@/lib/booking/event-types";
-import { formatDate } from "@/lib/booking/engine";
+import { buildSummary, formatDate, type SummaryItem } from "@/lib/booking/engine";
+import type { Answers } from "@/lib/booking/types";
 import { DEPOSIT, bookingPagePath, clientStage, dushanbeDateTime } from "@/lib/deposit";
 import { stageFontVars } from "@/components/stage/fonts";
 import { MY_BOOKING_CSS } from "@/components/booking/my-booking-css";
@@ -18,7 +19,7 @@ import { FindBookingForm } from "@/components/booking/find-booking";
 
 const HOST_NAME: Record<string, string> = { ru: "Субхон Джалилов", tg: "Субҳон Ҷалилов", en: "Subhon Jalilov" };
 
-function Frame({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+function Frame({ locale, children, wide = false }: { locale: Locale; children: React.ReactNode; wide?: boolean }) {
   return (
     <div className={`mb ${stageFontVars}`} data-locale={locale}>
       <style>{MY_BOOKING_CSS}</style>
@@ -28,7 +29,7 @@ function Frame({ locale, children }: { locale: Locale; children: React.ReactNode
           <span>{HOST_NAME[locale] ?? HOST_NAME.ru}</span>
         </Link>
       </header>
-      <main id="main" className="mb-main">
+      <main id="main" className={wide ? "mb-main mb-wide" : "mb-main"}>
         {children}
       </main>
     </div>
@@ -49,6 +50,12 @@ export async function MyBookingRoute({ locale, token }: { locale: Locale; token:
       eventTime: true,
       city: true,
       guests: true,
+      answers: true,
+      clientName: true,
+      phone: true,
+      extraPhones: true,
+      whatsapp: true,
+      comment: true,
       depositAmount: true,
       depositState: true,
       depositPaidAt: true,
@@ -57,41 +64,69 @@ export async function MyBookingRoute({ locale, token }: { locale: Locale; token:
   if (!b) notFound();
   const tr = (s: string, v?: Record<string, string | number>) => t(locale, s, v);
   const type = EVENT_TYPE_BY_KEY[b.eventType as keyof typeof EVENT_TYPE_BY_KEY];
-  const facts = [
-    { label: tr("Дата"), value: b.eventDate ? formatDate(b.eventDate.toISOString().slice(0, 10), locale) : null },
-    { label: tr("Время"), value: b.eventTime },
-    { label: tr("Город"), value: b.city },
-    { label: tr("Гостей"), value: b.guests },
+  // Все ответы анкеты — на языке страницы (только для просмотра)
+  const raw = (b.answers as { raw?: unknown } | null)?.raw;
+  let summary: SummaryItem[] = [];
+  try {
+    summary = raw && typeof raw === "object" && type ? buildSummary(type.key, raw as Answers, locale) : [];
+  } catch {
+    summary = [];
+  }
+  const contacts = [
+    { label: tr("Имя"), value: b.clientName },
+    { label: tr("Телефон"), value: [b.phone, ...b.extraPhones].join(", ") },
+    { label: "WhatsApp", value: b.whatsapp && b.whatsapp !== b.phone ? b.whatsapp : null },
+    { label: tr("Комментарий"), value: b.comment },
   ].filter((f) => f.value);
 
   return (
-    <Frame locale={locale}>
-      <div>
-        <p className="mb-num">{tr("Заявка №{n}", { n: b.number })}</p>
-        <h1>{type ? tr(type.label) : tr("Заявка")}</h1>
+    <Frame locale={locale} wide>
+      <div className="mb-cols">
+        <div className="mb-col-l">
+          <div>
+            <p className="mb-num">{tr("Заявка №{n}", { n: b.number })}</p>
+            <h1>{type ? tr(type.label) : tr("Заявка")}</h1>
+            {b.eventDate && <p className="mb-date">{formatDate(b.eventDate.toISOString().slice(0, 10), locale)}</p>}
+          </div>
+          <MyBooking
+            locale={locale}
+            token={token}
+            actionUrl={`/api/z/${token}`}
+            number={b.number}
+            stage={clientStage(b)}
+            amount={b.depositAmount}
+            paidAt={b.depositPaidAt ? dushanbeDateTime(b.depositPaidAt, locale) : null}
+            depositPhone={DEPOSIT.phone}
+            whatsapp={contactLinks.whatsapp}
+            pageUrl={`${siteUrl()}${bookingPagePath(locale, token)}`}
+          />
+        </div>
+        <aside className="mb-col-r" aria-label={tr("Ваша заявка")}>
+          <h2>{tr("Ваша заявка")}</h2>
+          <dl className="mb-facts">
+            {summary.map((f, i) => (
+              <div key={`${f.label}-${i}`}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          {contacts.length > 0 && (
+            <>
+              <h3>{tr("Контакты")}</h3>
+              <dl className="mb-facts">
+                {contacts.map((f) => (
+                  <div key={f.label}>
+                    <dt>{f.label}</dt>
+                    <dd>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
+          <p className="mb-help">{tr("Чтобы что-то изменить в заявке, напишите нам в WhatsApp.")}</p>
+        </aside>
       </div>
-      {facts.length > 0 && (
-        <dl className="mb-facts">
-          {facts.map((f) => (
-            <div key={f.label}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      <MyBooking
-        locale={locale}
-        token={token}
-        actionUrl={`/api/z/${token}`}
-        number={b.number}
-        stage={clientStage(b)}
-        amount={b.depositAmount}
-        paidAt={b.depositPaidAt ? dushanbeDateTime(b.depositPaidAt, locale) : null}
-        depositPhone={DEPOSIT.phone}
-        whatsapp={contactLinks.whatsapp}
-        pageUrl={`${siteUrl()}${bookingPagePath(locale, token)}`}
-      />
     </Frame>
   );
 }
