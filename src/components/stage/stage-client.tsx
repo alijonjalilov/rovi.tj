@@ -516,9 +516,6 @@ export function StageClient({ data }: { data: StageData }) {
             <a className="sbtn" href={data.links.booking}>
               {tx.book}
             </a>
-            <a className="sbtn ghost" href="#formats" data-go=".47">
-              {tx.works}
-            </a>
           </div>
         </div>
 
