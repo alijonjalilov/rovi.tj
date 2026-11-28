@@ -631,13 +631,6 @@ export function StageClient({ data }: { data: StageData }) {
           </span>
         </a>
         <div className="snav-r">
-          <a className="mine-btn" href={data.links.mine} aria-label={tx.mineShort} title={tx.mineShort}>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <rect x="5" y="3" width="14" height="18" rx="2" />
-              <path d="M9 8h6M9 12h6M9 16h3" />
-            </svg>
-            <span>{tx.mineShort}</span>
-          </a>
           <a className="globe adm" href="/admin" aria-label={tx.admin} title={tx.admin}>
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
@@ -648,6 +641,13 @@ export function StageClient({ data }: { data: StageData }) {
           <LangMenu langs={data.links.langs} current={data.locale} label={tx.languages} />
           <a className="sbtn" href={data.links.booking}>
             {tx.navBook}
+          </a>
+          <a className="mine-btn" href={data.links.mine} aria-label={tx.mineShort} title={tx.mineShort}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <rect x="5" y="3" width="14" height="18" rx="2" />
+              <path d="M9 8h6M9 12h6M9 16h3" />
+            </svg>
+            <span>{tx.mineShort}</span>
           </a>
         </div>
       </nav>
