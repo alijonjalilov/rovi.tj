@@ -42,16 +42,6 @@ const PARTS: { a: number; b: number; label?: number; sx: number; dx: number }[] 
   { a: 58.4, b: 93.5, label: 4, sx: 0.82, dx: -4.1 },
   { a: 93.5, b: 100, sx: 0.82, dx: 0.8 },
 ];
-/** Сцены на шкале справа: где начинаются и куда переходить по нажатию */
-const SCENES: { at: number; go: number; label: keyof StageTexts }[] = [
-  { at: 0, go: 0, label: "sceneStart" },
-  { at: 0.1, go: 0.2, label: "partsTitle" },
-  { at: 0.34, go: 0.39, label: "statsTitle" },
-  { at: 0.44, go: 0.47, label: "sceneFormats" },
-  { at: 0.68, go: 0.7, label: "trustTitle" },
-  { at: 0.78, go: 0.8, label: "processKicker" },
-  { at: 0.91, go: 0.96, label: "finalTitle" },
-];
 
 /** Насколько детали прижаты друг к другу в собранном виде (подогнано под длину нового микрофона) */
 const SPREAD_ASSEMBLED = -0.241;
@@ -75,6 +65,18 @@ function logoBox(ratio: number, round: boolean) {
 }
 
 /** Кнопка-глобус: по нажатию раскрывается список из трёх языков */
+const HOST_NAME: Record<string, string> = { ru: "Субхон Джалилов", tg: "Субҳон Ҷалилов", en: "Subhon Jalilov" };
+
+// Заголовок карточки: слово никогда не рвётся — если не помещается, шрифт чуть уменьшается
+function fitTitle(h: HTMLElement) {
+  h.style.fontSize = "";
+  let s = parseFloat(getComputedStyle(h).fontSize);
+  while (h.scrollWidth > h.clientWidth + 1 && s > 16) {
+    s -= 1;
+    h.style.fontSize = s + "px";
+  }
+}
+
 function LangMenu({ langs, current, label }: { langs: StageData["links"]["langs"]; current: string; label: string }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -225,11 +227,8 @@ export function StageClient({ data }: { data: StageData }) {
     const progFill = $(".prog-fill");
     const progDot = $(".prog-dot");
     const progHint = $(".prog-hint");
-    const ticks = $$<HTMLButtonElement>(".prog-tick");
-    const onTick = (e: Event) => {
-      T = +(e.currentTarget as HTMLElement).dataset.goTo!;
-    };
-    ticks.forEach((b) => b.addEventListener("click", onTick));
+    const logoT = $(".logo-t");
+    const logoN = $(".logo-n");
     const fcount = $("[data-fcount]");
     const ftitle = $("[data-ftitle]");
     const ftext = $("[data-ftext]");
@@ -261,7 +260,11 @@ export function StageClient({ data }: { data: StageData }) {
       progFill.style.height = p * 100 + "%";
       progDot.style.top = p * 100 + "%";
       progHint.style.opacity = String(1 - seg(p, 0.005, 0.03));
-      ticks.forEach((b) => b.classList.toggle("on", p >= +b.dataset.goTo! - 0.001));
+      // После первого слайда ROVI.TJ тускнеет, рядом проявляется имя
+      const nk = ease(seg(p, 0.06, 0.11));
+      logoT.style.opacity = String(1 - 0.6 * nk);
+      logoN.style.opacity = String(nk);
+      logoN.style.transform = `translateX(${(1 - nk) * -8}px)`;
 
       // Разборка микрофона: 0.12–0.20 раскрывается, 0.29–0.335 собирается
       const e = Math.min(seg(p, 0.12, 0.2), 1 - seg(p, 0.29, 0.335));
@@ -347,6 +350,7 @@ export function StageClient({ data }: { data: StageData }) {
         venues.forEach((x, i) => x.classList.toggle("on", i === f));
         fcount.textContent = `${pad2(f + 1)} / ${pad2(F.length)}`;
         ftitle.textContent = F[f].title;
+        fitTitle(ftitle);
         ftext.textContent = F[f].text;
         const mR = F[f].side > 0;
         fpanel.style.left = narrow ? "" : mR ? "max(5vw,16px)" : "calc(100% - max(5vw,16px) - min(420px,34vw))";
@@ -398,6 +402,10 @@ export function StageClient({ data }: { data: StageData }) {
       lastF = -1;
     };
     addEventListener("resize", onResize);
+    // Когда шрифт догрузится — пересчитать размер заголовка карточки
+    document.fonts?.ready.then(() => {
+      lastF = -1;
+    });
 
     orbs.forEach((o) => {
       o.addEventListener("pointerenter", onOrbEnter);
@@ -430,7 +438,6 @@ export function StageClient({ data }: { data: StageData }) {
       upBtn.removeEventListener("click", onUp);
       downBtn.removeEventListener("click", onDown);
       goers.forEach((a) => a.removeEventListener("click", onGo));
-      ticks.forEach((b) => b.removeEventListener("click", onTick));
       orbs.forEach((o) => {
         o.removeEventListener("pointerenter", onOrbEnter);
         o.removeEventListener("pointerleave", onOrbLeave);
@@ -618,7 +625,10 @@ export function StageClient({ data }: { data: StageData }) {
 
       <nav className="snav">
         <a className="logo" href={data.links.home} data-go="0">
-          ROVI.TJ
+          <span className="logo-t">ROVI.TJ</span>
+          <span className="logo-n" aria-hidden>
+            {HOST_NAME[data.locale] ?? HOST_NAME.ru}
+          </span>
         </a>
         <div className="snav-r">
           <a className="globe" href="/admin" aria-label={tx.admin} title={tx.admin}>
@@ -646,18 +656,6 @@ export function StageClient({ data }: { data: StageData }) {
       <nav className="prog" aria-label={tx.progress} data-p="0">
         <div className="prog-track">
           <i className="prog-fill" />
-          {SCENES.map((sc) => (
-            <button
-              key={sc.at}
-              type="button"
-              className="prog-tick"
-              style={{ top: `${sc.at * 100}%` }}
-              data-go-to={sc.go}
-              aria-label={tx[sc.label]}
-            >
-              <span className="prog-name">{tx[sc.label]}</span>
-            </button>
-          ))}
           <i className="prog-dot" />
         </div>
         <span className="prog-hint" aria-hidden>

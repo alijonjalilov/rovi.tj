@@ -41,7 +41,7 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
 .stage .F > *{opacity:var(--cf,1)}
 .stage .F{top:50%;width:min(420px,34vw);transition:left .35s cubic-bezier(.6,0,.2,1);padding:26px;border-radius:22px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line)}
 .stage .F p{color:var(--mute);margin:14px 0 0;font-size:17px}
-.stage .F h2{font-size:clamp(24px,2.7vw,40px);overflow-wrap:anywhere}
+.stage .F h2{font-size:clamp(24px,2.7vw,40px);overflow-wrap:normal;word-break:normal;hyphens:manual}
 .stage .T h2{font-size:clamp(26px,3vw,44px)}
 .stage .kicker{display:block;color:var(--silver);font-weight:600;margin-bottom:14px}
 .stage h1 .kicker{font-size:16px;font-weight:600;line-height:1.4;font-family:var(--f-body);letter-spacing:0}
@@ -86,6 +86,10 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
 .stage-root .snav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,14px)}
 .stage-root .logo{display:inline-flex;align-items:center;min-height:44px;font:800 18px var(--font-unbounded),var(--f-head);letter-spacing:.04em;color:var(--ink);text-decoration:none}
 .stage .T .thanks{color:var(--ink);font-weight:600;margin-top:6px}
+.stage-root .logo{gap:14px;white-space:nowrap}
+.stage-root .logo-t{color:var(--ink)}
+.stage-root .logo-n{opacity:0;color:#fff;letter-spacing:.02em}
+.stage-root[data-locale="tg"] .logo-n{font-family:var(--f-head)}
 .stage-root .snav-r{display:flex;align-items:center;gap:14px}
 .stage-root .lang{position:relative}
 .stage-root .globe{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -103,9 +107,6 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
 .stage-root .prog-track{position:relative;width:2px;height:min(170px,24vh);background:rgba(255,255,255,.18);border-radius:2px}
 .stage-root .prog-fill{position:absolute;left:0;top:0;width:100%;height:0;background:#fff;border-radius:2px}
 .stage-root .prog-dot{position:absolute;left:50%;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15);pointer-events:none}
-.stage-root .prog-tick{position:absolute;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;padding:0;border:0;background:none;cursor:pointer}
-.stage-root .prog-name{position:absolute;right:26px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.85);border:1px solid var(--line);font:600 12px var(--f-body);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .2s}
-.stage-root .prog-tick:hover .prog-name,.stage-root .prog-tick:focus-visible .prog-name{opacity:1}
 .stage-root .prog-hint{writing-mode:vertical-rl;font:600 12px var(--f-body);color:var(--mute);letter-spacing:.02em}
 @media(max-width:760px){
  .stage .micbox{height:54vh}
@@ -128,6 +129,8 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
  .stage-root .arrows button{width:38px;height:38px}
  .stage-root .snav .sbtn{padding:0 14px;font-size:14px}
  .stage-root .snav-r{gap:4px}
+ .stage-root .logo{position:relative}.stage-root .logo-n{position:absolute;left:0;top:calc(50% + 10px)}
+ .stage-root .logo-t{font-size:16px}.stage-root .logo-n{font-size:11px;letter-spacing:.01em}
  .stage-root .globe{width:40px;height:40px}
  .stage-root .spreview{top:auto;bottom:90px;font-size:12px}
 }
