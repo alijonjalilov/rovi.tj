@@ -104,8 +104,6 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
 .stage-root .prog-fill{position:absolute;left:0;top:0;width:100%;height:0;background:#fff;border-radius:2px}
 .stage-root .prog-dot{position:absolute;left:50%;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15);pointer-events:none}
 .stage-root .prog-tick{position:absolute;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;padding:0;border:0;background:none;cursor:pointer}
-.stage-root .prog-tick::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:2px;margin:-1px 0 0 -4px;background:rgba(255,255,255,.35)}
-.stage-root .prog-tick.on::before{background:#fff}
 .stage-root .prog-name{position:absolute;right:26px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.85);border:1px solid var(--line);font:600 12px var(--f-body);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .2s}
 .stage-root .prog-tick:hover .prog-name,.stage-root .prog-tick:focus-visible .prog-name{opacity:1}
 .stage-root .prog-hint{writing-mode:vertical-rl;font:600 12px var(--f-body);color:var(--mute);letter-spacing:.02em}
