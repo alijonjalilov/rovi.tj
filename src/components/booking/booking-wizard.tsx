@@ -565,7 +565,10 @@ function SavedLink({
   return (
     <div className="mt-6 rounded-2xl border border-line px-5 py-4 md:px-6 md:py-5">
       <p className="text-muted">{tr("Номер вашей заявки")}</p>
-      <p className="font-display text-4xl font-bold tabular-nums">{saved.number}</p>
+      <div className="mt-1 flex flex-wrap items-center gap-3">
+        <p className="font-display text-4xl font-bold tabular-nums">{saved.number}</p>
+        <CopyNumber locale={locale} value={String(saved.number)} />
+      </div>
       <p className="mt-1 text-muted">{tr("Запомните его: по номеру на сайте в разделе «Моя заявка» можно посмотреть дату и оплатить депозит.")}</p>
       <p className="mt-3 text-muted">
         {tr("Сохраните ссылку на заявку: по ней можно в любой момент посмотреть статус и оплатить депозит.")}
@@ -598,5 +601,27 @@ function SavedLink({
         </a>
       </div>
     </div>
+  );
+}
+
+/** Кнопка «Скопировать номер» рядом с номером заявки. */
+function CopyNumber({ locale, value }: { locale: Locale; value: string }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      type="button"
+      className="btn btn-outline min-h-10 px-4 text-sm"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(value);
+          setDone(true);
+          setTimeout(() => setDone(false), 2000);
+        } catch {
+          /* браузер не дал скопировать — номер виден на экране */
+        }
+      }}
+    >
+      {done ? t(locale, "Скопировано") : t(locale, "Скопировать номер")}
+    </button>
   );
 }

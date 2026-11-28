@@ -676,4 +676,5 @@ export const en: Record<string, string> = {
   "Имя": "Name",
   "Комментарий": "Comment",
   "Чтобы что-то изменить в заявке, напишите нам в WhatsApp.": "To change anything in your request, message us on WhatsApp.",
+  "Скопировать номер": "Copy number",
 };
