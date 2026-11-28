@@ -92,6 +92,9 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
 .stage-root .logo-t{color:var(--ink)}
 .stage-root .logo-n{opacity:0;color:#fff;letter-spacing:.02em}
 .stage-root[data-locale="tg"] .logo-n{font-family:var(--f-head)}
+.stage-root .mine-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ink);text-decoration:none;font:600 15px var(--f-body);white-space:nowrap}
+.stage-root .mine-btn:hover{border-color:rgba(255,255,255,.5)}
+@media (max-width:420px){.stage-root .snav .adm{display:none}}
 .stage-root .snav-r{display:flex;align-items:center;gap:14px}
 .stage-root .lang{position:relative}
 .stage-root .globe{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -131,6 +134,7 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
  .stage-root .arrows button{width:38px;height:38px}
  .stage-root .snav .sbtn{padding:0 14px;font-size:14px}
  .stage-root .snav-r{gap:4px}
+ .stage-root .mine-btn{width:44px;padding:0;justify-content:center}.stage-root .mine-btn span{display:none}
  .stage-root .logo{position:relative}.stage-root .logo-n{position:absolute;left:0;top:calc(50% + 10px)}
  .stage-root .logo-t{font-size:16px}.stage-root .logo-n{font-size:11px;letter-spacing:.01em}
  .stage-root .globe{width:40px;height:40px}

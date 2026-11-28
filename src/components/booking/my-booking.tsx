@@ -289,7 +289,7 @@ function UnlockFull({ locale, number }: { locale: Locale; number: number }) {
     <form className="mb-save mb-form" onSubmit={submit} noValidate>
       <p>{tr("Чтобы посмотреть всю заявку, введите телефон, который вы указали при бронировании.")}</p>
       <label>
-        {tr("Телефон, без +992")}
+        {tr("Телефон")}
         <input
           type="tel"
           inputMode="numeric"

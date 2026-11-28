@@ -87,6 +87,9 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           >
             {tr("Забронировать ведущего")}
           </Link>
+          <Link href={lp(locale, "/z")} className="hidden whitespace-nowrap text-sm opacity-75 transition-opacity hover:opacity-100 sm:inline">
+            {tr("Моя заявка")}
+          </Link>
           {/* Вход в админ-панель — неброская ссылка, как в подвале */}
           <Link href="/admin" rel="nofollow" className="hidden whitespace-nowrap text-sm opacity-50 transition-opacity hover:opacity-100 sm:inline">
             {tr("Вход")}
@@ -127,6 +130,9 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             <div className="container-site space-y-6 pb-10">
               <Link href={lp(locale, "/booking")} className="btn btn-primary w-full">
                 {tr("Забронировать ведущего")}
+              </Link>
+              <Link href={lp(locale, "/z")} className="btn btn-outline w-full">
+                {tr("Моя заявка")}
               </Link>
               <Link href="/admin" rel="nofollow" className="block text-center text-sm text-muted hover:text-ink">
                 {tr("Вход")}
