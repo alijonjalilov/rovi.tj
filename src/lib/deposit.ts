@@ -4,7 +4,7 @@ import { lp, type Locale } from "@/i18n/config";
 /** Куда клиенты переводят депозит. */
 export const DEPOSIT = {
   phone: site.contacts.phone,
-  bank: "Алиф",
+  bank: "Алиф или Душанбе Сити",
 } as const;
 
 /**

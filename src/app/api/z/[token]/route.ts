@@ -51,7 +51,7 @@ export async function POST(request: Request, { params }: Ctx) {
       `💰 Клиент отметил перевод депозита`,
       `Заявка №${b.number} — ${EVENT_TYPE_BY_KEY[b.eventType as keyof typeof EVENT_TYPE_BY_KEY]?.label ?? ""}`,
       `${b.clientName}: ${b.depositAmount ?? "?"} сомони, ${date} в ${time}`,
-      `Проверьте поступление в Алифе и нажмите «Депозит получен»:`,
+      `Проверьте поступление в Алифе или Душанбе Сити и нажмите «Депозит получен»:`,
       `${siteUrl()}/admin/bookings/${b.id}`,
     ].join("\n"),
   ).catch((e) => console.error("[deposit] telegram:", e));

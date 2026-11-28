@@ -104,13 +104,13 @@ function PaySteps({ d, onSent }: { d: MyBookingData; onSent: () => void }) {
 
       {step === 2 && (
         <>
-          <h2>{tr("Переведите депозит в Алифе")}</h2>
+          <h2>{tr("Переведите депозит через Алиф или Душанбе Сити")}</h2>
           <ol className="mb-ol">
-            <li>{tr("Откройте приложение Алиф.")}</li>
+            <li>{tr("Откройте приложение Алиф или Душанбе Сити.")}</li>
             <li>{tr("Выберите перевод по номеру телефона.")}</li>
             <li>{tr("Вставьте номер и сумму ниже и отправьте.")}</li>
           </ol>
-          <CopyBox locale={d.locale} label={tr("Номер получателя (Алиф)")} value={d.depositPhone} copyValue={d.depositPhone.replace(/[^\d+]/g, "")} />
+          <CopyBox locale={d.locale} label={tr("Номер получателя (Алиф или Душанбе Сити)")} value={d.depositPhone} copyValue={d.depositPhone.replace(/[^\d+]/g, "")} />
           <CopyBox locale={d.locale} label={tr("Сумма")} value={`${amount} ${tr("сомони")}`} copyValue={String(amount)} />
           {notYet && <p className="mb-note">{tr("Без депозита дата не закрепляется. Переведите, когда будете готовы: эта страница сохранится по вашей ссылке.")}</p>}
           <div className="mb-row">

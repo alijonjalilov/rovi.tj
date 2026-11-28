@@ -6,6 +6,8 @@ import { otherKey, type Answers, type AnswerValue, type ChoiceQuestion, type Lis
 import { cn } from "@/lib/utils";
 import { t } from "@/i18n/t";
 import type { Locale } from "@/i18n/config";
+import { useState } from "react";
+import { KIND_LABEL, PLACES, placeName, suggestPlaces } from "@/lib/booking/places";
 
 interface Props {
   question: Question;
@@ -48,6 +50,22 @@ export function QuestionField({ question: q, answers, error, onChange, onPicked,
       );
       break;
     case "text":
+      if (q.field === "city") {
+        control = (
+          <CityField
+            id={`q-${q.id}`}
+            value={typeof value === "string" ? value : ""}
+            placeholder={q.placeholder}
+            maxLength={q.maxLength ?? 80}
+            error={!!error}
+            describedBy={describedBy}
+            locale={locale}
+            onChange={(v) => onChange(q.id, v)}
+            onEnter={onEnter}
+          />
+        );
+        break;
+      }
       control = (
         <input
           id={`q-${q.id}`}
@@ -332,6 +350,116 @@ function ListField({
           <Plus aria-hidden className="size-4" />
           {q.addLabel}
         </button>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Город: сразу кнопка «Душанбе», а при вводе — подсказки городов и районов Таджикистана
+ * по первым буквам (Х → Худжанд, Хорог…). Можно вписать и любой свой вариант.
+ */
+function CityField({
+  id,
+  value,
+  placeholder,
+  maxLength,
+  error,
+  describedBy,
+  locale,
+  onChange,
+  onEnter,
+}: {
+  id: string;
+  value: string;
+  placeholder?: string;
+  maxLength: number;
+  error: boolean;
+  describedBy?: string;
+  locale: Locale;
+  onChange: (v: string) => void;
+  onEnter: () => void;
+}) {
+  const [active, setActive] = useState(-1);
+  const [closed, setClosed] = useState(false);
+  const list = closed ? [] : suggestPlaces(value, locale);
+  const dushanbe = placeName(PLACES[0], locale);
+  const listId = `${id}-list`;
+
+  const pick = (v: string) => {
+    onChange(v);
+    setClosed(true);
+    setActive(-1);
+  };
+
+  return (
+    <div>
+      <input
+        id={id}
+        type="text"
+        className="field text-lg"
+        value={value}
+        placeholder={placeholder}
+        maxLength={maxLength}
+        autoComplete="off"
+        role="combobox"
+        aria-expanded={list.length > 0}
+        aria-controls={listId}
+        aria-autocomplete="list"
+        aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
+        aria-invalid={error}
+        aria-describedby={describedBy}
+        aria-labelledby="question-title"
+        onChange={(e) => {
+          onChange(e.target.value);
+          setClosed(false);
+          setActive(-1);
+        }}
+        onKeyDown={(e) => {
+          if (list.length && e.key === "ArrowDown") {
+            e.preventDefault();
+            setActive((a) => (a + 1) % list.length);
+          } else if (list.length && e.key === "ArrowUp") {
+            e.preventDefault();
+            setActive((a) => (a <= 0 ? list.length - 1 : a - 1));
+          } else if (e.key === "Escape") {
+            setClosed(true);
+          } else if (e.key === "Enter") {
+            e.preventDefault();
+            if (list.length && active >= 0) pick(placeName(list[active], locale));
+            else onEnter();
+          }
+        }}
+      />
+      {list.length > 0 && (
+        <ul id={listId} role="listbox" className="mt-2 overflow-hidden rounded-2xl border border-line bg-paper">
+          {list.map((p, i) => (
+            <li
+              key={p.ru}
+              id={`${listId}-${i}`}
+              role="option"
+              aria-selected={i === active}
+              className={cn(
+                "flex cursor-pointer items-baseline justify-between gap-3 border-b border-line px-4 py-3 text-lg last:border-0",
+                i === active ? "bg-ink/10" : "hover:bg-ink/5",
+              )}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                pick(placeName(p, locale));
+              }}
+            >
+              <span>{placeName(p, locale)}</span>
+              <span className="text-sm text-muted">{t(locale, KIND_LABEL[p.kind])}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {!value.trim() && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button type="button" className="btn btn-outline" onClick={() => pick(dushanbe)}>
+            {dushanbe}
+          </button>
+        </div>
       )}
     </div>
   );

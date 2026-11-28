@@ -20,7 +20,7 @@ type Props = {
 
 const LABEL: Record<DepositState, { text: string; cls: string }> = {
   REQUESTED: { text: "Ждём перевод от клиента", cls: "bg-amber-100 text-amber-900" },
-  CLIENT_SENT: { text: "Клиент перевёл — проверьте в Алифе", cls: "bg-amber-200 text-amber-950" },
+  CLIENT_SENT: { text: "Клиент перевёл — проверьте в Алифе или Душанбе Сити", cls: "bg-amber-200 text-amber-950" },
   PAID: { text: "Депозит получен", cls: "bg-emerald-100 text-emerald-900" },
   REFUNDED: { text: "Депозит возвращён", cls: "bg-zinc-200 text-zinc-800" },
 };
@@ -61,7 +61,7 @@ export function DepositPanel(p: Props) {
   const first = p.clientName.split(/\s+/)[0] || "";
   const waText =
     p.state === "REQUESTED" || p.state === "CLIENT_SENT"
-      ? `Здравствуйте${first ? `, ${first}` : ""}! Дата по заявке №${p.number} подтверждена. Чтобы закрепить её, внесите депозит ${p.amount} сомони переводом в Алифе на номер ${p.depositPhone}. Пошагово и статус оплаты — по ссылке: ${p.pageUrl}`
+      ? `Здравствуйте${first ? `, ${first}` : ""}! Дата по заявке №${p.number} подтверждена. Чтобы закрепить её, внесите депозит ${p.amount} сомони через Алиф или Душанбе Сити на номер ${p.depositPhone}. Пошагово и статус оплаты — по ссылке: ${p.pageUrl}`
       : `Здравствуйте${first ? `, ${first}` : ""}! Ваша заявка №${p.number}: статус можно посмотреть по ссылке ${p.pageUrl}`;
   const waHref = p.clientWa ? `https://wa.me/${p.clientWa}?text=${encodeURIComponent(waText)}` : "";
 
@@ -106,7 +106,7 @@ export function DepositPanel(p: Props) {
             <span className="font-display text-2xl">{p.amount} сомони</span>
             {p.times.requested && <span className="ml-2 text-sm text-muted">запрошен {p.times.requested}</span>}
           </p>
-          {p.times.sent && p.state === "CLIENT_SENT" && <p className="text-sm">Клиент отметил перевод {p.times.sent}. Проверьте поступление в Алифе.</p>}
+          {p.times.sent && p.state === "CLIENT_SENT" && <p className="text-sm">Клиент отметил перевод {p.times.sent}. Проверьте поступление в Алифе или Душанбе Сити.</p>}
           <button type="button" disabled={busy} onClick={() => act("paid", "Отмечено: депозит получен")} className="btn btn-primary w-full">
             Депозит получен
           </button>
@@ -158,7 +158,7 @@ export function DepositPanel(p: Props) {
         <div role="alertdialog" className="mt-4 rounded-xl border border-danger/30 bg-danger/5 p-4 text-sm">
           <p className="font-medium">
             {confirm === "refund"
-              ? "Отметить депозит как возвращённый? Заявка станет «Отклонена», клиент увидит «Депозит возвращён». Сами деньги верните переводом в Алифе."
+              ? "Отметить депозит как возвращённый? Заявка станет «Отклонена», клиент увидит «Депозит возвращён». Сами деньги верните клиенту переводом."
               : "Отменить запрос депозита? Клиент снова увидит «Ждём подтверждения»."}
           </p>
           <div className="mt-3 flex gap-2">
