@@ -5,6 +5,9 @@ import { isSiteClosed } from "@/lib/site-settings";
 import { contactLinks, site } from "@/content/site";
 import { LOCALES, LOCALE_LABELS, lp, type Locale } from "@/i18n/config";
 import { t } from "@/i18n/t";
+import { getHomeDesign } from "@/lib/home-design";
+import { StageMaintenance } from "@/components/stage/stage-maintenance";
+import { stageFontVars } from "@/components/stage/fonts";
 
 /**
  * Оборачивает публичные страницы. Если в админке включено «Сайт закрыт»,
@@ -28,6 +31,8 @@ export async function MaintenanceGate({ locale, children }: { locale: Locale; ch
       </>
     );
   }
+  // Страница «закрыто» в том же дизайне, что выбран для главной
+  if ((await getHomeDesign()) === "stage") return <StageMaintenance locale={locale} fontVars={stageFontVars} />;
   return <MaintenancePage locale={locale} />;
 }
 

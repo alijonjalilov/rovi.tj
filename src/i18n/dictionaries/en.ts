@@ -542,6 +542,7 @@ export const en: Record<string, string> = {
   "Не все вопросы анкеты заполнены корректно": "Not all questions are answered correctly",
   "С кем я работал": "Companies I’ve worked with",
   "Компании, бренды и организации, с которыми мы уже сотрудничали.": "Companies, brands and organisations I have already worked with.",
+  "Технические работы": "Maintenance in progress",
   "Сайт временно закрыт": "The site is temporarily closed",
   "Идут технические работы, скоро всё снова заработает. Чтобы заказать ведущего, позвоните или напишите — я на связи.": "We’re doing some maintenance and will be back soon. To book a host, call or message me — I’m available.",
   "Сайт временно закрыт. Позвоните или напишите нам напрямую.": "The site is temporarily closed. Please call or message us directly.",
