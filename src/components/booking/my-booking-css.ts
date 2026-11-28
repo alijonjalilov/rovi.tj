@@ -46,6 +46,8 @@ export const MY_BOOKING_CSS = `
 .mb-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .mb-row{display:flex;flex-wrap:wrap;gap:10px}
 .mb-row .mb-btn{flex:1 1 auto}
+.mb-col{display:grid;gap:10px}
+.mb-col .mb-btn{white-space:normal;text-align:center;line-height:1.25;padding:10px 18px}
 .mb-paid{border-radius:22px;padding:20px;border:1px solid rgba(60,207,122,.5);background:rgba(60,207,122,.08);display:grid;gap:2px}
 .mb-paid small{color:var(--mute)}
 .mb-paid b{font-family:var(--font-unbounded),var(--f-head);font-weight:800;font-size:26px;line-height:1.2;color:var(--ok);white-space:nowrap}

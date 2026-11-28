@@ -64,14 +64,14 @@ function PaySteps({ d, onSent }: { d: MyBookingData; onSent: () => void }) {
   const [err, setErr] = useState(false);
   const amount = d.amount ?? 0;
 
-  async function sent() {
+  async function sent(via: "alif" | "dc") {
     setBusy(true);
     setErr(false);
     try {
       const res = await fetch(d.actionUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "sent" }),
+        body: JSON.stringify({ action: "sent", via }),
       });
       if (!res.ok) throw new Error();
       onSent();
@@ -130,12 +130,19 @@ function PaySteps({ d, onSent }: { d: MyBookingData; onSent: () => void }) {
       {step === 3 && (
         <>
           <h2>{tr("Вы перевели депозит?")}</h2>
-          <p>{tr("После перевода нажмите «Да». Мы проверим поступление, и статус заявки сменится на «Депозит оплачен».")}</p>
+          <p>{tr("Выберите, через что вы перевели. Мы проверим поступление, и статус заявки сменится на «Депозит оплачен».")}</p>
           {err && <p className="mb-rule">{tr("Не получилось отправить. Проверьте интернет и попробуйте ещё раз.")}</p>}
-          <div className="mb-row">
+          <div className="mb-col">
+            <button type="button" className="mb-btn dark" disabled={busy} onClick={() => sent("alif")}>
+              {tr("Да, через Алиф")}
+            </button>
+            <button type="button" className="mb-btn dark" disabled={busy} onClick={() => sent("dc")}>
+              {tr("Да, через Душанбе Сити")}
+            </button>
             <button
               type="button"
               className="mb-btn ghost"
+              disabled={busy}
               onClick={() => {
                 setNotYet(true);
                 setStep(2);
@@ -143,10 +150,8 @@ function PaySteps({ d, onSent }: { d: MyBookingData; onSent: () => void }) {
             >
               {tr("Пока нет")}
             </button>
-            <button type="button" className="mb-btn dark" disabled={busy} onClick={sent}>
-              {busy ? tr("Отправляем…") : tr("Да, перевёл(а)")}
-            </button>
           </div>
+          {busy && <p className="mb-note">{tr("Отправляем…")}</p>}
         </>
       )}
     </div>

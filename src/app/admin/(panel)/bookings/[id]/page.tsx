@@ -10,7 +10,7 @@ import { BookingActions } from "@/components/admin/booking-actions";
 import { conflictMessage, eventWindow, findConflicts, formatWindow } from "@/lib/booking/schedule";
 import { loadConfirmedOn, toScheduleItem } from "@/lib/booking/schedule-db";
 import { DepositPanel } from "@/components/admin/deposit-panel";
-import { DEPOSIT, bookingPagePath, depositState, dushanbeDateTime, waDigits } from "@/lib/deposit";
+import { DEPOSIT, DEPOSIT_VIA, bookingPagePath, depositState, dushanbeDateTime, isDepositVia, waDigits } from "@/lib/deposit";
 import { siteUrl } from "@/lib/site";
 import { isLocale } from "@/i18n/config";
 
@@ -176,6 +176,7 @@ export default async function BookingDetailPage({ params }: Props) {
             clientWa={waDigits(b.whatsapp || b.phone)}
             pageUrl={`${siteUrl()}${bookingPagePath(clientLocale, b.publicToken)}`}
             depositPhone={DEPOSIT.phone}
+            via={b.depositVia && isDepositVia(b.depositVia) ? DEPOSIT_VIA[b.depositVia] : null}
           />
 
           <BookingActions id={b.id} status={b.status} adminNote={b.adminNote ?? ""} deleted={b.deletedAt !== null} />

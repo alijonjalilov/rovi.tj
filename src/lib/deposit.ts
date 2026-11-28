@@ -75,3 +75,8 @@ export function randomBookingNumber(attempt: number): number {
   const min = 10 ** (digits - 1);
   return min + Math.floor(Math.random() * (9 * min));
 }
+
+/** Куда клиент перевёл депозит. */
+export const DEPOSIT_VIA = { alif: "Алиф", dc: "Душанбе Сити" } as const;
+export type DepositVia = keyof typeof DEPOSIT_VIA;
+export const isDepositVia = (v: unknown): v is DepositVia => v === "alif" || v === "dc";

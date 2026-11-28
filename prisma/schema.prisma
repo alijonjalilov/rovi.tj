@@ -87,6 +87,8 @@ model Booking {
   depositState       String?
   depositRequestedAt DateTime?
   depositSentAt      DateTime?
+  /// Через что клиент перевёл: alif | dc (Душанбе Сити)
+  depositVia         String?
   depositPaidAt      DateTime?
   depositRefundedAt  DateTime?
 

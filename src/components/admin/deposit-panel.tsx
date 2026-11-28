@@ -16,11 +16,13 @@ type Props = {
   clientWa: string;
   pageUrl: string;
   depositPhone: string;
+  /** Через что клиент перевёл: «Алиф» или «Душанбе Сити» */
+  via?: string | null;
 };
 
 const LABEL: Record<DepositState, { text: string; cls: string }> = {
   REQUESTED: { text: "Ждём перевод от клиента", cls: "bg-amber-100 text-amber-900" },
-  CLIENT_SENT: { text: "Клиент перевёл — проверьте в Алифе или Душанбе Сити", cls: "bg-amber-200 text-amber-950" },
+  CLIENT_SENT: { text: "Клиент перевёл — проверьте поступление", cls: "bg-amber-200 text-amber-950" },
   PAID: { text: "Депозит получен", cls: "bg-emerald-100 text-emerald-900" },
   REFUNDED: { text: "Депозит возвращён", cls: "bg-zinc-200 text-zinc-800" },
 };
@@ -106,7 +108,9 @@ export function DepositPanel(p: Props) {
             <span className="font-display text-2xl">{p.amount} сомони</span>
             {p.times.requested && <span className="ml-2 text-sm text-muted">запрошен {p.times.requested}</span>}
           </p>
-          {p.times.sent && p.state === "CLIENT_SENT" && <p className="text-sm">Клиент отметил перевод {p.times.sent}. Проверьте поступление в Алифе или Душанбе Сити.</p>}
+          {p.times.sent && p.state === "CLIENT_SENT" && <p className="text-sm">
+              Клиент отметил перевод{p.via ? <> через <b>{p.via}</b></> : null} {p.times.sent}. Проверьте поступление{p.via ? ` в ${p.via === "Алиф" ? "Алифе" : "Душанбе Сити"}` : ""}.
+            </p>}
           <button type="button" disabled={busy} onClick={() => act("paid", "Отмечено: депозит получен")} className="btn btn-primary w-full">
             Депозит получен
           </button>
@@ -137,7 +141,10 @@ export function DepositPanel(p: Props) {
         <div className="space-y-3">
           <p>
             <span className="font-display text-2xl">{p.amount} сомони</span>
-            <span className="ml-2 text-sm text-muted">получен {p.times.paid}</span>
+            <span className="ml-2 text-sm text-muted">
+              получен {p.times.paid}
+              {p.via ? `, через ${p.via}` : ""}
+            </span>
           </p>
           <details className="text-sm">
             <summary className="cursor-pointer text-muted">Вернуть депозит</summary>

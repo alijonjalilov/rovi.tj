@@ -670,4 +670,7 @@ export const en: Record<string, string> = {
   "Введите номер заявки — он есть на экране после отправки и в нашем сообщении.": "Enter your request number — it was shown after sending and is in our message.",
   "Номер вашей заявки": "Your request number",
   "Запомните его: по номеру на сайте в разделе «Моя заявка» можно посмотреть дату и оплатить депозит.": "Remember it: with this number you can check the date and pay the deposit under “My request” on the site.",
+  "Выберите, через что вы перевели. Мы проверим поступление, и статус заявки сменится на «Депозит оплачен».": "Choose how you sent it. We'll check the payment and the status will change to “Deposit paid”.",
+  "Да, через Алиф": "Yes, via Alif",
+  "Да, через Душанбе Сити": "Yes, via Dushanbe City",
 };

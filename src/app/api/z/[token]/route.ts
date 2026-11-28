@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { clientStage } from "@/lib/deposit";
 import { DEPOSIT_SELECT, markClientSent } from "@/lib/deposit-server";
+import { isDepositVia } from "@/lib/deposit";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
@@ -29,10 +30,10 @@ export async function POST(request: Request, { params }: Ctx) {
   const { token } = await params;
   const limit = rateLimit(`z:${clientIp(request.headers)}`, 10, 10 * 60 * 1000);
   if (!limit.ok) return NextResponse.json({ ok: false }, { status: 429 });
-  const body = (await request.json().catch(() => null)) as { action?: unknown } | null;
-  if (body?.action !== "sent") return NextResponse.json({ ok: false }, { status: 400 });
+  const body = (await request.json().catch(() => null)) as { action?: unknown; via?: unknown } | null;
+  if (body?.action !== "sent" || !isDepositVia(body.via)) return NextResponse.json({ ok: false }, { status: 400 });
   const b = await load(token);
   if (!b) return NextResponse.json({ ok: false }, { status: 404 });
-  await markClientSent(b);
+  await markClientSent(b, body.via);
   return NextResponse.json({ ok: true });
 }

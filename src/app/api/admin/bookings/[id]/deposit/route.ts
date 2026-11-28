@@ -43,6 +43,7 @@ export async function POST(request: Request, { params }: Ctx) {
         depositState: "REQUESTED",
         depositRequestedAt: now,
         depositSentAt: null,
+        depositVia: null,
         depositPaidAt: null,
         depositRefundedAt: null,
       };
@@ -57,7 +58,7 @@ export async function POST(request: Request, { params }: Ctx) {
       break;
     case "notyet":
       if (cur !== "CLIENT_SENT") return NextResponse.json({ ok: false, message: "Нечего отменять" }, { status: 409 });
-      data = { depositState: "REQUESTED", depositSentAt: null };
+      data = { depositState: "REQUESTED", depositSentAt: null, depositVia: null };
       break;
     case "refund":
       if (!cur || cur === "REFUNDED") return NextResponse.json({ ok: false, message: "Депозит не запрошен" }, { status: 409 });
@@ -70,6 +71,7 @@ export async function POST(request: Request, { params }: Ctx) {
         depositState: null,
         depositRequestedAt: null,
         depositSentAt: null,
+        depositVia: null,
         depositPaidAt: null,
         depositRefundedAt: null,
       };
