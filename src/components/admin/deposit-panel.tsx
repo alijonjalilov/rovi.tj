@@ -147,18 +147,35 @@ export function DepositPanel(p: Props) {
             </span>
           </p>
           <details className="text-sm">
-            <summary className="cursor-pointer text-muted">Вернуть депозит</summary>
-            <button type="button" disabled={busy} onClick={() => setConfirm("refund")} className="btn btn-outline mt-3 w-full text-danger">
-              Депозит возвращён клиенту
-            </button>
+            <summary className="cursor-pointer text-muted">Исправить или вернуть</summary>
+            <div className="mt-3 space-y-3">
+              <button type="button" disabled={busy} onClick={() => act("undo_paid", "Отметка «Депозит получен» снята")} className="btn btn-outline w-full">
+                Отметил «получен» по ошибке — отменить
+              </button>
+              <button type="button" disabled={busy} onClick={() => setConfirm("refund")} className="btn btn-outline w-full text-danger">
+                Депозит возвращён клиенту
+              </button>
+            </div>
           </details>
         </div>
       )}
 
       {p.state === "REFUNDED" && (
-        <p className="text-sm text-muted">
-          {p.amount} сомони возвращены {p.times.refunded}. Заявка отклонена.
-        </p>
+        <div className="space-y-3">
+          <p className="text-sm text-muted">
+            {p.amount} сомони отмечены как возвращённые {p.times.refunded}. Заявка отклонена.
+          </p>
+          <button type="button" disabled={busy} onClick={() => act("undo_refund", "Возврат отменён, заявка снова подтверждена")} className="btn btn-outline w-full">
+            Деньги не возвращал — отменить возврат
+          </button>
+          <div className="space-y-3 border-t border-line pt-3">
+            <p className="text-sm text-muted">Или запросите депозит заново — клиент снова увидит сумму и номер для перевода.</p>
+            {input}
+            <button type="button" disabled={busy || !sumOk} onClick={() => act("request", "Депозит запрошен заново", true)} className="btn btn-primary w-full disabled:opacity-40">
+              Запросить депозит заново
+            </button>
+          </div>
+        </div>
       )}
 
       {confirm && (

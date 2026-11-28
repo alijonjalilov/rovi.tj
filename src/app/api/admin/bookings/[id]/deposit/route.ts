@@ -18,6 +18,8 @@ const schema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("notyet") }),
   z.object({ action: z.literal("refund") }),
   z.object({ action: z.literal("cancel") }),
+  z.object({ action: z.literal("undo_paid") }),
+  z.object({ action: z.literal("undo_refund") }),
 ]);
 
 /** Депозит по заявке: запросить, изменить сумму, отметить получение, вернуть, отменить запрос. */
@@ -27,7 +29,7 @@ export async function POST(request: Request, { params }: Ctx) {
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ ok: false, message: "Проверьте сумму" }, { status: 400 });
 
-  const b = await prisma.booking.findUnique({ where: { id }, select: { depositState: true } });
+  const b = await prisma.booking.findUnique({ where: { id }, select: { depositState: true, depositSentAt: true, depositPaidAt: true } });
   if (!b) return NextResponse.json({ ok: false, message: "Заявка не найдена" }, { status: 404 });
   const cur = depositState(b.depositState);
   const now = new Date();
@@ -63,6 +65,20 @@ export async function POST(request: Request, { params }: Ctx) {
     case "refund":
       if (!cur || cur === "REFUNDED") return NextResponse.json({ ok: false, message: "Депозит не запрошен" }, { status: 409 });
       data = { depositState: "REFUNDED", depositRefundedAt: now, status: "REJECTED" };
+      break;
+    case "undo_paid":
+      // Нажали «Депозит получен» по ошибке — возвращаем на предыдущий этап
+      if (cur !== "PAID") return NextResponse.json({ ok: false, message: "Депозит не отмечен как полученный" }, { status: 409 });
+      data = { depositState: b.depositSentAt ? "CLIENT_SENT" : "REQUESTED", depositPaidAt: null };
+      break;
+    case "undo_refund":
+      // Нажали «возвращён» по ошибке — деньги на самом деле у вас
+      if (cur !== "REFUNDED") return NextResponse.json({ ok: false, message: "Депозит не отмечен как возвращённый" }, { status: 409 });
+      data = {
+        depositState: b.depositPaidAt ? "PAID" : b.depositSentAt ? "CLIENT_SENT" : "REQUESTED",
+        depositRefundedAt: null,
+        status: "CONFIRMED",
+      };
       break;
     case "cancel":
       if (cur === "PAID") return NextResponse.json({ ok: false, message: "Депозит уже получен" }, { status: 409 });
