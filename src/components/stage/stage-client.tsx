@@ -43,7 +43,7 @@ const PARTS: { a: number; b: number; label?: number; sx: number; dx: number }[] 
   { a: 93.5, b: 100, sx: 0.82, dx: 0.8 },
 ];
 /** Сцены на шкале справа: где начинаются и куда переходить по нажатию */
-const SCENES: { at: number; go: number; label: string }[] = [
+const SCENES: { at: number; go: number; label: keyof StageTexts }[] = [
   { at: 0, go: 0, label: "sceneStart" },
   { at: 0.1, go: 0.2, label: "partsTitle" },
   { at: 0.34, go: 0.39, label: "statsTitle" },
