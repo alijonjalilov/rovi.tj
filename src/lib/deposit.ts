@@ -65,3 +65,13 @@ export function waDigits(phone: string): string {
   const d = phone.replace(/\D/g, "");
   return d.length === 9 ? `992${d}` : d;
 }
+
+/**
+ * Случайный номер заявки: 4 цифры (1000–9999), чтобы соседнюю заявку нельзя было угадать, прибавив единицу.
+ * Если четырёхзначные почти закончились — 5 цифр.
+ */
+export function randomBookingNumber(attempt: number): number {
+  const digits = attempt < 25 ? 4 : 5;
+  const min = 10 ** (digits - 1);
+  return min + Math.floor(Math.random() * (9 * min));
+}

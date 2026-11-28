@@ -13,6 +13,7 @@ import { isSiteClosed } from "@/lib/site-settings";
 import { ensureContent } from "@/lib/content/store";
 import { conflictMessage, findConflicts } from "@/lib/booking/schedule";
 import { loadConfirmedOn } from "@/lib/booking/schedule-db";
+import { randomBookingNumber } from "@/lib/deposit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -65,8 +66,15 @@ export async function POST(request: Request) {
   const extraPhones = contact.extraPhones.map((p) => p.trim()).filter(Boolean);
 
   try {
+    // Номер заявки — случайный; при совпадении с уже существующим пробуем другой
+    const usedNumbers = new Set(
+      (await prisma.booking.findMany({ where: { number: { gte: 1000 } }, select: { number: true } })).map((x) => x.number),
+    );
+    let number = randomBookingNumber(0);
+    for (let i = 1; usedNumbers.has(number) && i < 60; i++) number = randomBookingNumber(i);
     const booking = await prisma.booking.create({
       data: {
+        number,
         eventType,
         eventDate: core.eventDate ? new Date(`${core.eventDate}T00:00:00.000Z`) : null,
         eventTime: core.eventTime ?? null,

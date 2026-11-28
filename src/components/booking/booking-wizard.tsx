@@ -564,8 +564,10 @@ function SavedLink({
   const text = tr("Моя заявка №{n} на rovi.tj: {url}", { n: saved.number, url });
   return (
     <div className="mt-6 rounded-2xl border border-line px-5 py-4 md:px-6 md:py-5">
-      <p className="text-lg font-medium">{tr("Заявка №{n}", { n: saved.number })}</p>
-      <p className="mt-1 text-muted">
+      <p className="text-muted">{tr("Номер вашей заявки")}</p>
+      <p className="font-display text-4xl font-bold tabular-nums">{saved.number}</p>
+      <p className="mt-1 text-muted">{tr("Запомните его: по номеру на сайте в разделе «Моя заявка» можно посмотреть дату и оплатить депозит.")}</p>
+      <p className="mt-3 text-muted">
         {tr("Сохраните ссылку на заявку: по ней можно в любой момент посмотреть статус и оплатить депозит.")}
       </p>
       <div className="mt-4 flex flex-wrap gap-2">

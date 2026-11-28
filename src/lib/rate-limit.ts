@@ -22,6 +22,6 @@ export function rateLimit(key: string, limit: number, windowMs: number): { ok: b
   return { ok: true, retryAfter: 0 };
 }
 
-export function clientIp(headers: Headers): string {
+export function clientIp(headers: { get(name: string): string | null }): string {
   return headers.get("x-forwarded-for")?.split(",")[0]?.trim() || headers.get("x-real-ip") || "unknown";
 }

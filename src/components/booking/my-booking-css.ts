@@ -51,7 +51,7 @@ export const MY_BOOKING_CSS = `
 .mb-paid b{font-family:var(--font-unbounded),var(--f-head);font-weight:800;font-size:26px;line-height:1.2;color:var(--ok);white-space:nowrap}
 .mb-save{border-radius:18px;border:1px solid var(--line);padding:16px;display:grid;gap:10px}
 .mb-save p{color:var(--mute);font-size:14px}
-.mb-save .mb-btn{color:var(--ink)}
+.mb-save .mb-btn.ghost{color:var(--ink)}
 .mb-err{color:#ff8a8a;font-size:14px}
 .mb-form{display:grid;gap:12px}
 .mb-form label{display:grid;gap:6px;font-size:14px;color:var(--mute)}

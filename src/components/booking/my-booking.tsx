@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Locale } from "@/i18n/config";
+import { lp, type Locale } from "@/i18n/config";
 import { t } from "@/i18n/t";
 import type { ClientStage } from "@/lib/deposit";
 import { rememberBooking } from "@/lib/my-bookings";
 
 export type MyBookingData = {
   locale: Locale;
-  token: string;
+  /** Личная ссылка (полный доступ). Пусто — заявку открыли только по номеру */
+  token?: string;
+  /** Куда отправлять «Да, перевёл(а)» */
+  actionUrl: string;
   number: number;
   stage: ClientStage;
   amount: number | null;
@@ -65,7 +68,7 @@ function PaySteps({ d, onSent }: { d: MyBookingData; onSent: () => void }) {
     setBusy(true);
     setErr(false);
     try {
-      const res = await fetch(`/api/z/${d.token}`, {
+      const res = await fetch(d.actionUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "sent" }),
@@ -192,7 +195,9 @@ export function MyBooking(d: MyBookingData) {
   const [stage, setStage] = useState<ClientStage>(d.stage);
 
   // Запоминаем заявку в этом браузере — на главной появится «Ваша заявка №…»
-  useEffect(() => rememberBooking(d.token, d.number), [d.token, d.number]);
+  useEffect(() => {
+    if (d.token) rememberBooking(d.token, d.number);
+  }, [d.token, d.number]);
 
   const status: Record<ClientStage, { cls: string; title: string; sub: string }> = {
     waiting: {
@@ -234,7 +239,7 @@ export function MyBooking(d: MyBookingData) {
         </div>
       )}
 
-      <SaveLink locale={d.locale} number={d.number} url={d.pageUrl} />
+      {d.token ? <SaveLink locale={d.locale} number={d.number} url={d.pageUrl} /> : <UnlockFull locale={d.locale} number={d.number} />}
 
       <p className="mb-help">
         {tr("Есть вопросы?")}{" "}
@@ -243,5 +248,65 @@ export function MyBooking(d: MyBookingData) {
         </a>
       </p>
     </>
+  );
+}
+
+/** Открыли по номеру: чтобы увидеть всю заявку, нужен телефон, указанный при бронировании. */
+function UnlockFull({ locale, number }: { locale: Locale; number: number }) {
+  const tr = (s: string) => t(locale, s);
+  const [phone, setPhone] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const digits = phone.replace(/\D/g, "");
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (digits.length < 9) {
+      setErr(tr("Введите номер телефона — минимум 9 цифр."));
+      return;
+    }
+    setBusy(true);
+    setErr(null);
+    try {
+      const res = await fetch("/api/z/find", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ number, phone: digits }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; token?: string; reason?: string };
+      if (data.ok && data.token) {
+        window.location.href = lp(locale, `/z/${data.token}`);
+        return;
+      }
+      setErr(data.reason === "limit" ? tr("Слишком много попыток. Попробуйте через 10 минут.") : tr("Телефон не совпадает с указанным в заявке."));
+    } catch {
+      setErr(tr("Нет соединения с сервером. Проверьте интернет и попробуйте ещё раз."));
+    }
+    setBusy(false);
+  }
+
+  return (
+    <form className="mb-save mb-form" onSubmit={submit} noValidate>
+      <p>{tr("Чтобы посмотреть всю заявку, введите телефон, который вы указали при бронировании.")}</p>
+      <label>
+        {tr("Телефон, без +992")}
+        <input
+          type="tel"
+          inputMode="numeric"
+          autoComplete="tel-national"
+          placeholder="90 123 45 67"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value.replace(/[^\d\s]/g, "").slice(0, 16))}
+        />
+      </label>
+      {err && (
+        <p className="mb-err" role="alert">
+          {err}
+        </p>
+      )}
+      <button type="submit" className="mb-btn" disabled={busy}>
+        {busy ? tr("Проверяем…") : tr("Показать всю заявку")}
+      </button>
+    </form>
   );
 }

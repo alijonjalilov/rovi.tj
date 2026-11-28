@@ -14,7 +14,7 @@ export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as { number?: unknown; phone?: unknown } | null;
   const number = Number(String(body?.number ?? "").replace(/\D/g, ""));
   const phone = phoneKey(String(body?.phone ?? ""));
-  if (!Number.isInteger(number) || number <= 0 || phone.length < 7) {
+  if (!Number.isInteger(number) || number <= 0 || phone.length < 9) {
     return NextResponse.json({ ok: false, reason: "input" }, { status: 400 });
   }
 
