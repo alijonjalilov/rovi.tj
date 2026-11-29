@@ -665,7 +665,7 @@ export function StageClient({ data }: { data: StageData }) {
       <nav className="snav">
         <a className="logo" href={data.links.home} data-go="0">
           <span className="logo-t">
-            <RoviWord />
+            <RoviWord locale={data.locale} />
           </span>
           <span className="logo-n" aria-hidden>
             {HOST_NAME[data.locale] ?? HOST_NAME.ru}

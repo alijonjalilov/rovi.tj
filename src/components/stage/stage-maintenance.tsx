@@ -56,7 +56,7 @@ export function StageMaintenance({ locale, fontVars = "" }: { locale: Locale; fo
         <header className="top">
           <span className="brand">
             <span className="brand-t">
-              <RoviWord />
+              <RoviWord locale={locale} />
             </span>
             <span className="brand-n">{HOST_NAME[locale] ?? HOST_NAME.ru}</span>
           </span>

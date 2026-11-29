@@ -520,7 +520,7 @@ function Shell({
       <header className="sticky top-0 z-20 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-4 px-5 bw-bar">
           <Link href={lp(locale, "/")} className={cn("font-display text-base tracking-tight", stage && "bw-logo")}>
-            {stage ? <RoviWord /> : tr(site.hostName)}
+            {stage ? <RoviWord locale={locale} /> : tr(site.hostName)}
           </Link>
           <div className="flex items-center gap-4">
             {stepLabel && <span className="text-sm text-muted tabular-nums">{stepLabel}</span>}

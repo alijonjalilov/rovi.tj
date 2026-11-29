@@ -27,7 +27,7 @@ function Frame({ locale, children, wide = false }: { locale: Locale; children: R
       <header className="mb-top">
         <Link className="mb-logo" href={lp(locale, "/")}>
           <span>
-            <RoviWord />
+            <RoviWord locale={locale} />
           </span>
           <span>{HOST_NAME[locale] ?? HOST_NAME.ru}</span>
         </Link>
