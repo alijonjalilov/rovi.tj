@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { eventCategories } from "@/content/events";
+import { cities } from "@/content/cities";
 import { features } from "@/content/site";
 import { siteUrl } from "@/lib/site";
 import { LOCALE_LABELS, LOCALES, lp } from "@/i18n/config";
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(features.reviews ? [{ path: "/reviews", priority: 0.6 }] : []),
     { path: "/contacts", priority: 0.7 },
     ...eventCategories.map((c) => ({ path: `/events/${c.slug}`, priority: 0.7 })),
+    ...cities.map((c) => ({ path: `/cities/${c.slug}`, priority: 0.6 })),
   ];
   // Каждая страница — на каждом языке, со ссылками на версии на других языках
   return LOCALES.flatMap((locale) =>

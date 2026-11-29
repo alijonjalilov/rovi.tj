@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { contactLinks, nav, site } from "@/content/site";
 import { eventCategories } from "@/content/events";
+import { cities } from "@/content/cities";
 import { lp, type Locale } from "@/i18n/config";
 import { t } from "@/i18n/t";
 
@@ -15,6 +16,17 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <p className="mt-3 max-w-sm text-paper/70">{tr(site.role)}</p>
           <p className="mt-2 max-w-sm text-sm text-paper/55">
             {tr(site.city)}. {tr(site.travel)}.
+          </p>
+          {/* Страницы городов — чтобы поисковики и люди их находили */}
+          <p className="mt-2 max-w-sm text-sm text-paper/55">
+            {cities.map((c, i) => (
+              <span key={c.slug}>
+                {i > 0 && " · "}
+                <Link href={lp(locale, `/cities/${c.slug}`)} className="hover:text-brass">
+                  {c.name[locale]}
+                </Link>
+              </span>
+            ))}
           </p>
           <Link href={lp(locale, "/booking")} className="btn btn-brass mt-8">
             {tr("Забронировать дату")}
