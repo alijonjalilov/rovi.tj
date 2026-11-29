@@ -2,6 +2,7 @@ import { contactLinks, site } from "@/content/site";
 import { LOCALES, LOCALE_LABELS, lp, type Locale } from "@/i18n/config";
 import { t } from "@/i18n/t";
 import { STAGE_CSS } from "./stage-css";
+import { RoviWord } from "@/components/rovi-word";
 
 const HOST_NAME: Record<string, string> = { ru: "Субхон Джалилов", tg: "Субҳон Ҷалилов", en: "Subhon Jalilov" };
 
@@ -54,7 +55,9 @@ export function StageMaintenance({ locale, fontVars = "" }: { locale: Locale; fo
         <img className="mic" src="/images/stage/mic.webp" alt="" aria-hidden />
         <header className="top">
           <span className="brand">
-            <span className="brand-t">ROVI.TJ</span>
+            <span className="brand-t">
+              <RoviWord />
+            </span>
             <span className="brand-n">{HOST_NAME[locale] ?? HOST_NAME.ru}</span>
           </span>
           <ul className="langs">

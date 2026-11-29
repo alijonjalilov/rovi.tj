@@ -29,6 +29,7 @@ import { SummaryStep } from "./summary-step";
 import { CONTACT_FORM_ID, ContactStep } from "./contact-step";
 import { LanguageSwitch } from "@/components/language-switch";
 import { rememberBooking } from "@/lib/my-bookings";
+import { RoviWord } from "@/components/rovi-word";
 
 type StepKey = "type" | "summary" | "contact" | `q:${string}`;
 
@@ -519,7 +520,7 @@ function Shell({
       <header className="sticky top-0 z-20 border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-4 px-5 bw-bar">
           <Link href={lp(locale, "/")} className={cn("font-display text-base tracking-tight", stage && "bw-logo")}>
-            {stage ? "ROVI.TJ" : tr(site.hostName)}
+            {stage ? <RoviWord /> : tr(site.hostName)}
           </Link>
           <div className="flex items-center gap-4">
             {stepLabel && <span className="text-sm text-muted tabular-nums">{stepLabel}</span>}

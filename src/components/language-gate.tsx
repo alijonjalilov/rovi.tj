@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { LOCALES, LOCALE_LABELS, lp, type Locale } from "@/i18n/config";
+import { RoviWord } from "@/components/rovi-word";
 
 const KEY = "rovi:lang-chosen-v2"; // новая версия — с 29.11.2026 язык спрашиваем у всех заново, по одному разу
 
@@ -83,7 +84,9 @@ export function LanguageGate() {
     <div className="lg" role="dialog" aria-modal="true" aria-labelledby="lg-title">
       <style>{CSS}</style>
       <div className="lg-card">
-        <div className="lg-logo">ROVI.TJ</div>
+        <div className="lg-logo">
+          <RoviWord />
+        </div>
         <div className="lg-t" id="lg-title">
           {TITLES.map((x) => (
             <p key={x.lang} lang={x.lang}>

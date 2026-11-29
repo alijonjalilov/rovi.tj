@@ -6,6 +6,7 @@ import type { Locale } from "@/i18n/config";
 import type { StageTexts } from "@/components/stage/stage-home";
 import { VENUE_ART } from "@/components/stage/venue-art";
 import { STAGE_CSS } from "@/components/stage/stage-css";
+import { RoviWord } from "@/components/rovi-word";
 
 /**
  * Главная в дизайне «Сцена с микрофоном».
@@ -663,7 +664,9 @@ export function StageClient({ data }: { data: StageData }) {
 
       <nav className="snav">
         <a className="logo" href={data.links.home} data-go="0">
-          <span className="logo-t">ROVI.TJ</span>
+          <span className="logo-t">
+            <RoviWord />
+          </span>
           <span className="logo-n" aria-hidden>
             {HOST_NAME[data.locale] ?? HOST_NAME.ru}
           </span>

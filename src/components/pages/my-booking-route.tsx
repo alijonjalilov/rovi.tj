@@ -16,6 +16,7 @@ import { stageFontVars } from "@/components/stage/fonts";
 import { MY_BOOKING_CSS } from "@/components/booking/my-booking-css";
 import { MyBooking } from "@/components/booking/my-booking";
 import { FindBookingForm } from "@/components/booking/find-booking";
+import { RoviWord } from "@/components/rovi-word";
 
 const HOST_NAME: Record<string, string> = { ru: "Субхон Джалилов", tg: "Субҳон Ҷалилов", en: "Subhon Jalilov" };
 
@@ -25,7 +26,9 @@ function Frame({ locale, children, wide = false }: { locale: Locale; children: R
       <style>{MY_BOOKING_CSS}</style>
       <header className="mb-top">
         <Link className="mb-logo" href={lp(locale, "/")}>
-          <span>ROVI.TJ</span>
+          <span>
+            <RoviWord />
+          </span>
           <span>{HOST_NAME[locale] ?? HOST_NAME.ru}</span>
         </Link>
       </header>
