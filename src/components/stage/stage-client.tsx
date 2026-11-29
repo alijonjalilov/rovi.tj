@@ -619,15 +619,18 @@ export function StageClient({ data }: { data: StageData }) {
         </div>
         <div className="ly R" data-a=".91" data-b="1" data-d="1">
           <p>{tx.finalText}</p>
+          {/* Главное — заявка на сайте; мессенджеры маленькие, ниже */}
           <div className="row">
-            <a className="sbtn" href={data.links.whatsapp} target="_blank" rel="noopener noreferrer">
+            <a className="sbtn" href={data.links.booking}>
+              {tx.finalForm}
+            </a>
+          </div>
+          <div className="row msg">
+            <a className="sbtn ghost sm" href={data.links.whatsapp} target="_blank" rel="noopener noreferrer">
               WhatsApp
             </a>
-            <a className="sbtn ghost" href={data.links.telegram} target="_blank" rel="noopener noreferrer">
+            <a className="sbtn ghost sm" href={data.links.telegram} target="_blank" rel="noopener noreferrer">
               Telegram
-            </a>
-            <a className="sbtn ghost" href={data.links.booking}>
-              {tx.finalForm}
             </a>
           </div>
           <a className="mine" href={data.links.mine}>

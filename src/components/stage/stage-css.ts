@@ -54,6 +54,8 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
 .stage-root .sbtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:#fff;color:#000;font:700 15px var(--f-body);text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
 .stage-root .sbtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .stage-root .sbtn:hover{opacity:.88}
+.stage-root .sbtn.sm{min-height:36px;padding:0 14px;font-size:13px;font-weight:600}
+.stage .row.msg{margin-top:10px;gap:8px}
 .stage-root a:focus-visible,.stage-root button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .stage .lab{position:absolute;z-index:7;width:min(250px,26vw);height:0;padding-left:70px;opacity:0;transform:translateX(16px);transition:opacity .35s,transform .35s;pointer-events:none}
 .stage .lab.on{opacity:1;transform:none}
