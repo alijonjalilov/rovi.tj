@@ -301,7 +301,7 @@ export function StageClient({ data }: { data: StageData }) {
       const upP = Math.min(seg(p, 0.77, 0.795), 1 - seg(p, 0.9, 0.92));
       const up = Math.max(Math.min(seg(p, 0.33, 0.355), 1 - seg(p, 0.43, 0.45)), upP);
       // …а в «Как мы будем работать» ещё чуть вправо, чтобы не наезжать на большую цифру шага
-      const pdx = narrow ? ease(upP) * W * 0.12 : 0;
+      const pdx = narrow ? ease(upP) * W * 0.12 - ease(e) * W * 0.2 : 0; // разобранный — левее центра, подписи справа
       const cy = (narrow ? mix(mix(20, 15, e), 3, ease(up)) : 0) + lift;
       mic.style.transform = `translate(calc(-50% + ${dx + pdx}px),calc(-50% + ${cy}vh)) rotate(${ang}deg) scale(${sc})`;
       asm.style.opacity = String(1 - seg(e, 0, 0.3));
