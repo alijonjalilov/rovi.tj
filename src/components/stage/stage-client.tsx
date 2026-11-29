@@ -386,9 +386,12 @@ export function StageClient({ data }: { data: StageData }) {
           const hot = o === hovered;
           const z = (zoom.get(o) ?? 1) + ((hot ? 1.45 : 1) - (zoom.get(o) ?? 1)) * 0.25;
           zoom.set(o, z);
-          o.style.transform = `translate(${Math.cos(t) * R.rx}px,${oy + R.y + s * R.ry}px) scale(${(0.8 + s * 0.2) * z})`;
+          // Логотип прямо перед нами (внизу по центру кольца) плавно увеличивается, уходя — уменьшается
+          const d = Math.atan2(Math.sin(t - Math.PI / 2), Math.cos(t - Math.PI / 2));
+          const front = Math.exp(-((d / 0.13) ** 2));
+          o.style.transform = `translate(${Math.cos(t) * R.rx}px,${oy + R.y + s * R.ry}px) scale(${(0.8 + s * 0.2) * (1 + 0.75 * front) * z})`;
           o.style.opacity = String(hot ? 1 : lv * (s > 0 ? 1 : 0.3));
-          o.style.zIndex = hot ? "9" : s > 0 ? "5" : "1";
+          o.style.zIndex = hot ? "9" : front > 0.3 ? "7" : s > 0 ? "5" : "1";
           o.classList.toggle("live", lv > 0.6);
         });
       } else if (orbs[0]?.style.opacity !== "0") {
