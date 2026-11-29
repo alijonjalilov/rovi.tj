@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { LOCALES, LOCALE_LABELS, lp, type Locale } from "@/i18n/config";
 
-const KEY = "rovi:lang-chosen";
+const KEY = "rovi:lang-chosen-v2"; // новая версия — с 29.11.2026 язык спрашиваем у всех заново, по одному разу
 
 /** Подписи на всех трёх языках сразу — человек ещё не выбрал язык */
 const TITLES: { lang: Locale; text: string }[] = [
@@ -33,7 +33,7 @@ const CSS = `
 
 /**
  * При первом посещении сайта — окно выбора языка поверх сайта.
- * Не показывается тем, кто уже выбирал язык или уже оставлял заявку, а также в админке и на странице заявки.
+ * Спрашиваем один раз на каждом устройстве; не показывается в админке и на странице заявки.
  * Окно появляется только в браузере, поэтому поисковики видят обычную страницу.
  */
 export function LanguageGate() {
@@ -61,8 +61,6 @@ export function LanguageGate() {
     if (/^\/(admin|api|z|tg\/z|en\/z)(\/|$)/.test(path)) return;
     try {
       if (localStorage.getItem(KEY)) return;
-      const mine = JSON.parse(localStorage.getItem("rovi:my-bookings") ?? "[]");
-      if (Array.isArray(mine) && mine.length) return;
     } catch {
       return;
     }
