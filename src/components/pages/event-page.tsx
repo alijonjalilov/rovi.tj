@@ -122,6 +122,19 @@ export function EventPage({ locale, slug }: { locale: Locale; slug: string }) {
       </section>
       )}
 
+      {c.seo && (
+        <section aria-labelledby="seo-title" className="container-site pt-20 md:pt-28">
+          <h2 id="seo-title" className="t-h2 max-w-3xl">
+            {tr(c.seo.h)}
+          </h2>
+          <div className="measure mt-6 space-y-4 text-lg text-ink/80">
+            {c.seo.p.map((x) => (
+              <p key={x.slice(0, 24)}>{tr(x)}</p>
+            ))}
+          </div>
+        </section>
+      )}
+
       {faq.length > 0 && (
         <section aria-labelledby="faq-title" className="container-site py-20 md:py-28">
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
