@@ -43,6 +43,18 @@ const PARTS: { a: number; b: number; label?: number; sx: number; dx: number }[] 
   { a: 93.5, b: 100, sx: 0.82, dx: 0.8 },
 ];
 
+/**
+ * «Слайды» для стрелок ↑ ↓: начало, разобранный микрофон, цифры, 5 форматов,
+ * «Спасибо за доверие», 4 шага работы, финал. Значения — положение прокрутки 0…1.
+ */
+const STOPS = [
+  0, 0.245, 0.39,
+  ...[0, 1, 2, 3, 4].map((i) => 0.44 + (i + 0.35) * 0.048),
+  0.73,
+  ...[0, 1, 2, 3].map((i) => 0.78 + (i + 0.5) * 0.0325),
+  1,
+];
+
 /** Насколько детали прижаты друг к другу в собранном виде (подогнано под длину нового микрофона) */
 const SPREAD_ASSEMBLED = -0.241;
 
@@ -204,8 +216,15 @@ export function StageClient({ data }: { data: StageData }) {
 
     const upBtn = $("[data-up]");
     const downBtn = $("[data-down]");
-    const onUp = () => push(-0.05);
-    const onDown = () => push(0.05);
+    // Стрелки: один клик — ровно на соседний слайд, без остановки «на полпути»
+    const onUp = () => {
+      const prev = [...STOPS].reverse().find((x) => x < T - 0.003);
+      T = prev ?? 0;
+    };
+    const onDown = () => {
+      const next = STOPS.find((x) => x > T + 0.003);
+      T = next ?? 1;
+    };
     upBtn.addEventListener("click", onUp);
     downBtn.addEventListener("click", onDown);
     const goers = $$<HTMLAnchorElement>("[data-go]");
