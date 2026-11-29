@@ -94,7 +94,8 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
 .stage-root[data-locale="tg"] .logo-n{font-family:var(--f-head)}
 .stage-root .mine-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ink);text-decoration:none;font:600 15px var(--f-body);white-space:nowrap}
 .stage-root .mine-btn:hover{border-color:rgba(255,255,255,.5)}
-@media (max-width:420px){.stage-root .snav .adm{display:none}}
+.stage-root .lang-adm{display:none;border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+@media (max-width:760px){.stage-root .snav .adm{display:none}.stage-root .lang-adm{display:block}}
 .stage-root .snav-r{display:flex;align-items:center;gap:14px}
 .stage-root .lang{position:relative}
 .stage-root .globe{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -118,12 +119,13 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
 @media(max-width:760px){
  .stage .micbox{height:54vh}
  .stage .halo{top:68%}
- .stage .L{top:64px;left:16px;right:62px;width:auto}
- .stage .R{top:auto;bottom:14px;left:16px;right:16px;width:auto;padding:14px 16px;border-radius:16px;background:rgba(10,10,10,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line)}
- .stage .T{top:64px;bottom:auto;left:62px;right:62px;width:auto;transform:none}
+ .stage .L{top:88px;left:16px;right:16px;width:auto}
+ .stage .hero-r{display:none}
+ .stage .R{top:auto;bottom:66px;left:16px;right:16px;width:auto;padding:14px 16px;border-radius:16px;background:rgba(10,10,10,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line)}
+ .stage .T{top:88px;bottom:auto;left:62px;right:62px;width:auto;transform:none}
  .stage .R p{font-size:15px;margin:8px 0 12px}
  .stage .lab{width:44vw;padding-left:34px}.stage .lab::before{width:26px}.stage .lab span,.stage .lab small{display:none}.stage .lab b{font-size:13px}
- .stage .F{top:auto;bottom:14px;left:16px!important;right:16px!important;width:auto;padding:16px}
+ .stage .F{top:auto;bottom:66px;left:16px!important;right:16px!important;width:auto;padding:16px}
  .stage .F p{font-size:15px;margin-top:8px}
  .stage .nums{height:24vh}.stage .nums .big{font-size:130px}
  .stage .stat{padding:6px 0}.stage .stat .big{font-size:30px}
@@ -131,13 +133,13 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
  .stage .orb-n{font-size:12px}
  .stage .st{padding:8px 0 8px 16px}
  .stage .st:not(.cur) p{display:none}
- .stage-root .arrows{top:60px;bottom:auto;right:16px;flex-direction:column}
+ .stage-root .arrows{top:auto;bottom:12px;right:16px;flex-direction:row}
  .stage-root .prog{right:6px}.stage-root .prog-track{height:110px}.stage-root .prog-hint{display:none}
  .stage-root .arrows button{width:38px;height:38px}
  .stage-root .snav .sbtn{padding:0 14px;font-size:14px}
  .stage-root .snav-r{gap:4px}
  .stage-root .mine-btn{width:44px;padding:0;justify-content:center}.stage-root .mine-btn span{display:none}
- .stage-root .logo{position:relative}.stage-root .logo-n{position:absolute;left:0;top:calc(50% + 10px)}
+ .stage-root .logo{position:relative}.stage-root .logo-n{position:absolute;left:0;top:calc(50% + 11px)}
  .stage-root .logo-t{font-size:16px}.stage-root .logo-n{font-size:11px;letter-spacing:.01em}
  .stage-root .globe{width:40px;height:40px}
  .stage-root .spreview{top:auto;bottom:90px;font-size:12px}

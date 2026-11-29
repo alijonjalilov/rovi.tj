@@ -77,7 +77,7 @@ function fitTitle(h: HTMLElement) {
   }
 }
 
-function LangMenu({ langs, current, label }: { langs: StageData["links"]["langs"]; current: string; label: string }) {
+function LangMenu({ langs, current, label, admin }: { langs: StageData["links"]["langs"]; current: string; label: string; admin?: string }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -112,6 +112,13 @@ function LangMenu({ langs, current, label }: { langs: StageData["links"]["langs"
               </a>
             </li>
           ))}
+          {admin && (
+            <li className="lang-adm">
+              <a href="/admin" rel="nofollow">
+                {admin}
+              </a>
+            </li>
+          )}
         </ul>
       )}
     </div>
@@ -270,7 +277,7 @@ export function StageClient({ data }: { data: StageData }) {
       const e = Math.min(seg(p, 0.12, 0.2), 1 - seg(p, 0.29, 0.335));
       // Микрофон не реагирует на прокрутку: стоит под углом и меняется только по сценам
       const ang = mix(-16, -3, ease(cl(e * 1.4)));
-      const sc = mix(1 + seg(p, 0.91, 1) * 0.05, 0.86, e);
+      const sc = mix(1 + seg(p, 0.91, 1) * 0.05, innerWidth < 760 ? 0.68 : 0.86, e);
 
       // Форматы: микрофон уезжает вправо/влево вместе с площадкой
       const fpos = seg(p, 0.44, 0.68) * 5;
@@ -289,8 +296,14 @@ export function StageClient({ data }: { data: StageData }) {
       // В «Спасибо за доверие» микрофон и кольцо поднимаются, чтобы текст их не закрывал
       const lv = Math.min(seg(p, 0.675, 0.7), 1 - seg(p, 0.76, 0.785));
       const lift = ease(lv) * (narrow ? 0 : -9);
-      const cy = (narrow ? mix(20, 8, e) : 0) + lift;
-      mic.style.transform = `translate(calc(-50% + ${dx}px),calc(-50% + ${cy}vh)) rotate(${ang}deg) scale(${sc})`;
+      // Телефон: в «Цифрах» и «Как мы будем работать» снизу большая плашка — поднимаем микрофон,
+      // разобранный микрофон ставим ниже текста и делаем меньше
+      const upP = Math.min(seg(p, 0.77, 0.795), 1 - seg(p, 0.9, 0.92));
+      const up = Math.max(Math.min(seg(p, 0.33, 0.355), 1 - seg(p, 0.43, 0.45)), upP);
+      // …а в «Как мы будем работать» ещё чуть вправо, чтобы не наезжать на большую цифру шага
+      const pdx = narrow ? ease(upP) * W * 0.12 : 0;
+      const cy = (narrow ? mix(mix(20, 15, e), 3, ease(up)) : 0) + lift;
+      mic.style.transform = `translate(calc(-50% + ${dx + pdx}px),calc(-50% + ${cy}vh)) rotate(${ang}deg) scale(${sc})`;
       asm.style.opacity = String(1 - seg(e, 0, 0.3));
       const spread = mix(SPREAD_ASSEMBLED, 0.04, ease(e));
       pEls.forEach((pe, i) => {
@@ -510,7 +523,7 @@ export function StageClient({ data }: { data: StageData }) {
             {data.hostName}
           </h1>
         </div>
-        <div className="ly R" data-a="0" data-b=".1" data-d="1">
+        <div className="ly R hero-r" data-a="0" data-b=".1" data-d="1">
           <p>{tx.heroText}</p>
           <div className="row">
             <a className="sbtn" href={data.links.booking}>
@@ -638,7 +651,7 @@ export function StageClient({ data }: { data: StageData }) {
               <path d="M14 12H4" />
             </svg>
           </a>
-          <LangMenu langs={data.links.langs} current={data.locale} label={tx.languages} />
+          <LangMenu langs={data.links.langs} current={data.locale} label={tx.languages} admin={tx.admin} />
           <a className="sbtn" href={data.links.booking}>
             {tx.navBook}
           </a>
