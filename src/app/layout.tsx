@@ -4,6 +4,7 @@ import { Geologica, Golos_Text } from "next/font/google";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
+import { LanguageGate } from "@/components/language-gate";
 
 /** Шрифт заголовков. Geologica поддерживает все таджикские буквы: Ғ Ӣ Қ Ӯ Ҳ Ҷ */
 const display = Geologica({
@@ -71,7 +72,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const lang = ["ru", "tg", "en"].includes(h.get("x-site-lang") ?? "") ? h.get("x-site-lang")! : "ru";
   return (
     <html lang={lang} className={`${display.variable} ${sans.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <LanguageGate />
+      </body>
     </html>
   );
 }
