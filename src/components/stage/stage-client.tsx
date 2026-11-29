@@ -666,7 +666,8 @@ export function StageClient({ data }: { data: StageData }) {
           <i className="prog-dot" />
         </div>
         <span className="prog-hint" aria-hidden>
-          {tx.hudScroll} ↓
+          <span className="prog-hint-t">{tx.hudScroll}</span>
+          <span className="prog-hint-a">↓</span>
         </span>
       </nav>
       {data.preview && <p className="spreview">Предпросмотр — этот дизайн видите только вы</p>}

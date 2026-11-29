@@ -112,7 +112,9 @@ html.stage-lock body{touch-action:none;scrollbar-width:none}
 .stage-root .prog-track{position:relative;width:2px;height:min(170px,24vh);background:rgba(255,255,255,.18);border-radius:2px}
 .stage-root .prog-fill{position:absolute;left:0;top:0;width:100%;height:0;background:#fff;border-radius:2px}
 .stage-root .prog-dot{position:absolute;left:50%;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15);pointer-events:none}
-.stage-root .prog-hint{writing-mode:vertical-rl;font:600 12px var(--f-body);color:var(--mute);letter-spacing:.02em}
+.stage-root .prog-hint{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 12px var(--f-body);color:var(--mute);letter-spacing:.02em}
+.stage-root .prog-hint-t{writing-mode:vertical-rl}
+.stage-root .prog-hint-a{font-size:14px;line-height:1}
 @media(max-width:760px){
  .stage .micbox{height:54vh}
  .stage .halo{top:68%}
