@@ -103,3 +103,32 @@ model Booking {
   @@index([eventDate])
   @@index([deletedAt])
 }
+
+/// Статистика посещений: анонимные события сайта (без имён, без IP-адресов)
+model SiteEvent {
+  id         BigInt   @id @default(autoincrement())
+  at         DateTime @default(now())
+  /// view — просмотр страницы, click — нажатие на мессенджер/телефон,
+  /// form_start — начали заполнять заявку, booking_sent — отправили заявку, stage — дошли до слайда главной
+  type       String
+  /// Случайный анонимный номер браузера (хранится только в браузере посетителя)
+  visitor    String
+  /// Номер визита (одна вкладка, до закрытия)
+  session    String
+  path       String
+  /// Доп. значение: для click — whatsapp/telegram/phone/instagram, для stage — номер слайда, для booking_sent — номер заявки
+  value      String?
+  /// Откуда пришёл визит: google, yandex, instagram, telegram, direct, …
+  source     String?
+  /// Сайт-источник, если это «другой сайт»
+  ref        String?
+  device     String?
+  country    String?
+  city       String?
+  lang       String?
+  /// Первое посещение этого браузера
+  newVisitor Boolean  @default(false)
+
+  @@index([at])
+  @@index([type, at])
+}

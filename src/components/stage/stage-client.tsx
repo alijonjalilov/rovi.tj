@@ -7,6 +7,7 @@ import type { StageTexts } from "@/components/stage/stage-home";
 import { VENUE_ART } from "@/components/stage/venue-art";
 import { STAGE_CSS } from "@/components/stage/stage-css";
 import { RoviWord } from "@/components/rovi-word";
+import { track } from "@/lib/analytics/client";
 
 /**
  * Главная в дизайне «Сцена с микрофоном».
@@ -451,12 +452,20 @@ export function StageClient({ data }: { data: StageData }) {
     // Плавность как у rüpal.de: сцена догоняет колесо примерно за 0,1–0,3 секунды,
     // одинаково при любой частоте кадров экрана
     let last = performance.now();
+    // Статистика: до какого слайда дошёл посетитель (1 — «Больше, чем микрофон» … 6 — финал)
+    const SCENE_AT = [0.11, 0.35, 0.45, 0.69, 0.79, 0.92];
+    let maxScene = 0;
     function tick(now: number) {
       const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
       last = now;
       cur = cur + (T - cur) * (1 - Math.exp(-dt * 9));
       if (Math.abs(T - cur) < 0.0003) cur = T;
       render(cur);
+      const sc = SCENE_AT.filter((x) => cur >= x).length;
+      if (sc > maxScene) {
+        maxScene = sc;
+        track("stage", sc);
+      }
       raf = requestAnimationFrame(tick);
     }
     raf = requestAnimationFrame(tick);

@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 import { LanguageGate } from "@/components/language-gate";
+import { SiteAnalytics } from "@/components/site-analytics";
 
 /** Шрифт заголовков. Geologica поддерживает все таджикские буквы: Ғ Ӣ Қ Ӯ Ҳ Ҷ */
 const display = Geologica({
@@ -75,6 +76,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         {children}
         <LanguageGate />
+        <SiteAnalytics />
       </body>
     </html>
   );

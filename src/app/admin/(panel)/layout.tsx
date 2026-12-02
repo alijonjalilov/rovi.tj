@@ -28,6 +28,9 @@ export default async function AdminPanelLayout({ children }: { children: React.R
             <Link href="/admin/calendar" className="text-sm text-muted hover:text-ink">
               Календарь
             </Link>
+            <Link href="/admin/stats" className="text-sm text-muted hover:text-ink">
+              Статистика
+            </Link>
             <Link href="/admin/settings" className="text-sm text-muted hover:text-ink">
               Настройки сайта
             </Link>

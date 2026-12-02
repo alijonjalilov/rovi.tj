@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics/client";
 import Link from "next/link";
 import { STAGE_BOOKING_CSS } from "@/components/booking/stage-booking-css";
 import { applyBookingData, type BookingData } from "@/lib/content/booking-data";
@@ -109,6 +110,13 @@ export function BookingWizard({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Статистика: человек начал заполнять заявку (считаем один раз)
+  const startedRef = useRef(false);
+  const markStarted = (type: string) => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    track("form_start", type || undefined);
+  };
 
   /* ── производные данные ── */
   const visible: Question[] = eventType ? getVisibleQuestions(eventType, answers) : [];
@@ -221,6 +229,7 @@ export function BookingWizard({
       setReturnToSummary(false);
       setRestored(false);
     }
+    markStarted(key);
     setEventType(key);
     setError(null);
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
@@ -228,6 +237,7 @@ export function BookingWizard({
   };
 
   const setAnswer = (id: string, value: AnswerValue) => {
+    markStarted(eventType ?? "");
     if (!eventType) return;
     setError(null);
     setAnswers((prev) => pruneAnswers(eventType, { ...prev, [id]: value }));
@@ -291,6 +301,7 @@ export function BookingWizard({
           rememberBooking(data.token, data.number);
           setSaved({ token: data.token, number: data.number });
         }
+        track("booking_sent", data.number);
         setStatus("success");
         return;
       }
