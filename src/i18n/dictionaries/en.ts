@@ -679,6 +679,7 @@ export const en: Record<string, string> = {
   "Скопировать номер": "Copy number",
   "Оставьте заявку на сайте — отвечу в течение дня.": "Leave a request on the site — I’ll reply within a day.",
   // Тексты для поиска на страницах форматов
+  "Рови (баранда) — ведущий мероприятий в Душанбе и по всему Таджикистану.": "Rovi (baranda) — event host in Dushanbe and across Tajikistan.",
   "Ведущий на свадьбу в Душанбе и по всему Таджикистану": "Wedding host in Dushanbe and across Tajikistan",
   "Веду таджикские и современные свадьбы и никах в Душанбе, Худжанде, Бохтаре, Кулябе и других городах Таджикистана. Программа строится вокруг вашей пары и ваших семей: торжественные моменты, поздравления родственников, музыка и танцы идут в спокойном ритме, без пауз и спешки.": "I host Tajik and modern weddings and nikah ceremonies in Dushanbe, Khujand, Bokhtar, Kulob and other cities of Tajikistan. The programme is built around you and your families: ceremonial moments, toasts from relatives, music and dancing flow at a calm pace, without awkward pauses or rush.",
   "Основной язык ведения — таджикский. Если среди гостей много русскоязычных, по запросу добавим второго ведущего на русском. Дату лучше бронировать заранее, но заявку можно оставить и на ближайшие дни — я отвечу и скажу, свободен ли.": "I host in Tajik. If many guests speak Russian, a second host in Russian can be added on request. It's best to book early, but you can also send a request for the coming days — I'll reply and tell you if I'm free.",

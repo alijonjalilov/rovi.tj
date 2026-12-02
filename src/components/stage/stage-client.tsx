@@ -638,7 +638,9 @@ export function StageClient({ data }: { data: StageData }) {
         {/* 0.91–1: финал */}
         <div className="ly L" data-a=".91" data-b="1" data-d="-1">
           <h2 className="final">{tx.finalTitle}</h2>
-          <p className="seo-note">{tx.seoNote}</p>
+          <p className="seo-note">
+            {tx.baranda} {tx.seoNote}
+          </p>
         </div>
         <div className="ly R" data-a=".91" data-b="1" data-d="1">
           <p>{tx.finalText}</p>

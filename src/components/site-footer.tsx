@@ -14,6 +14,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         <div>
           <p className="font-display text-2xl font-light tracking-tight md:text-3xl">{tr(site.hostName)}</p>
           <p className="mt-3 max-w-sm text-paper/70">{tr(site.role)}</p>
+          {/* «Ровӣ» и «баранда» — одно и то же; пусть поисковики видят оба слова */}
+          <p className="mt-2 max-w-sm text-sm text-paper/55">{tr("Рови (баранда) — ведущий мероприятий в Душанбе и по всему Таджикистану.")}</p>
           <p className="mt-2 max-w-sm text-sm text-paper/55">
             {tr(site.city)}. {tr(site.travel)}.
           </p>
