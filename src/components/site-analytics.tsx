@@ -14,7 +14,7 @@ function contactOf(href: string): string | null {
   return null;
 }
 
-/** Счётчик посещений: просмотр каждой страницы и нажатия на мессенджеры и телефон */
+/** Счётчик посещений: просмотр каждой страницы, нажатия на мессенджеры и телефон, отметка «ещё на сайте» */
 export function SiteAnalytics() {
   const path = usePathname();
 
@@ -29,7 +29,17 @@ export function SiteAnalytics() {
       if (v) track("click", v);
     };
     document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    // «Я ещё на сайте»: раз в 30 секунд, пока вкладка на экране — для блока «Сейчас на сайте»
+    const ping = () => {
+      if (document.visibilityState === "visible") track("ping");
+    };
+    const timer = setInterval(ping, 30_000);
+    document.addEventListener("visibilitychange", ping);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("visibilitychange", ping);
+      clearInterval(timer);
+    };
   }, []);
 
   return null;

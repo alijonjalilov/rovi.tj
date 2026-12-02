@@ -131,4 +131,5 @@ model SiteEvent {
 
   @@index([at])
   @@index([type, at])
+  @@index([session])
 }

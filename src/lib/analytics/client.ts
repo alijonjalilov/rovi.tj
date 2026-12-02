@@ -10,7 +10,7 @@ const SRC = "rovi:src";
 const REF = "rovi:ref";
 const OFF = "rovi:no-track";
 
-export type TrackType = "view" | "click" | "form_start" | "booking_sent" | "stage";
+export type TrackType = "view" | "click" | "form_start" | "booking_sent" | "stage" | "ping";
 
 function rand() {
   try {

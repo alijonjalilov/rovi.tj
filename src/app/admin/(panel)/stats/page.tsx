@@ -3,35 +3,14 @@ import { cn } from "@/lib/utils";
 import { AutoRefresh } from "@/components/admin/auto-refresh";
 import { StatsChart } from "@/components/admin/stats-chart";
 import { EVENT_TYPE_BY_KEY } from "@/lib/booking/event-types";
-import { getCity } from "@/content/cities";
-import { getEventCategory } from "@/content/events";
+import { CLICK, DEVICE, LANG, SOURCE, pageName } from "@/lib/analytics/labels";
+import { LiveBlock } from "@/components/admin/stats-live";
+import { loadLive } from "@/lib/analytics/live";
 import { PERIODS, isPeriod, loadStats, periodRange, type Item, type PeriodKey, type Totals } from "@/lib/analytics/stats";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Статистика" };
 
-const SOURCE: Record<string, string> = {
-  direct: "Прямой заход (ссылка, закладка, мессенджер)",
-  google: "Google",
-  yandex: "Яндекс",
-  bing: "Bing",
-  instagram: "Instagram",
-  facebook: "Facebook",
-  telegram: "Telegram",
-  whatsapp: "WhatsApp",
-  youtube: "YouTube",
-  tiktok: "TikTok",
-  other: "Другие сайты",
-};
-const DEVICE: Record<string, string> = { phone: "Телефон", computer: "Компьютер", tablet: "Планшет" };
-const LANG: Record<string, string> = { tg: "Таджикский", ru: "Русский", en: "Английский" };
-const CLICK: Record<string, string> = {
-  whatsapp: "WhatsApp",
-  telegram: "Telegram",
-  phone: "Звонок по телефону",
-  instagram: "Instagram",
-  email: "Почта",
-};
 const SCENES = [
   "Открыли главную",
   "Больше, чем микрофон",
@@ -41,25 +20,6 @@ const SCENES = [
   "Как мы будем работать",
   "Финал — «Ваш вечер — следующий»",
 ];
-
-/** Понятное название страницы по адресу */
-function pageName(path: string) {
-  const m = path.match(/^\/(tg|en)(?=\/|$)/);
-  const lang = m ? m[1] : "ru";
-  const p = path.slice(m ? m[0].length : 0) || "/";
-  const suffix = lang === "ru" ? "" : lang === "tg" ? " · тадж." : " · англ.";
-  let name = p;
-  if (p === "/") name = "Главная";
-  else if (p === "/booking" || p.startsWith("/booking/")) name = "Форма заявки";
-  else if (p === "/z" || p.startsWith("/z/")) name = "Страница заявки клиента";
-  else if (p === "/events") name = "Мероприятия";
-  else if (p.startsWith("/events/")) name = getEventCategory(p.split("/")[2])?.title ?? p;
-  else if (p.startsWith("/cities/")) name = `Город: ${getCity(p.split("/")[2])?.name.ru ?? p}`;
-  else
-    name =
-      { "/about": "Обо мне", "/portfolio": "Портфолио", "/reviews": "Отзывы", "/contacts": "Контакты" }[p] ?? p;
-  return name + suffix;
-}
 
 const fmt = (v: number) => v.toLocaleString("ru-RU");
 const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 1000) / 10}%` : "—");
@@ -159,12 +119,13 @@ const conv = (t: Totals) => (t.visitors ? t.sentForm / t.visitors : 0);
 
 export default async function StatsPage({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
   const sp = await searchParams;
-  const period: PeriodKey = isPeriod(sp.p ?? "") ? (sp.p as PeriodKey) : "7d";
+  const period: PeriodKey = isPeriod(sp.p ?? "") ? (sp.p as PeriodKey) : "today";
   const range = periodRange(period);
 
   let s: Awaited<ReturnType<typeof loadStats>>;
+  let live: Awaited<ReturnType<typeof loadLive>>;
   try {
-    s = await loadStats(range);
+    [s, live] = await Promise.all([loadStats(range), loadLive()]);
   } catch (e) {
     console.error("stats", e);
     return (
@@ -181,14 +142,11 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="space-y-6">
-      <AutoRefresh seconds={60} />
+      <AutoRefresh seconds={30} />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-light tracking-tight">Статистика сайта</h1>
-          <p className="mt-1 text-sm text-muted">
-            <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-success align-middle" aria-hidden />
-            Сейчас на сайте: <b className="font-medium text-ink">{s.online}</b> · время — Душанбе · ваши посещения не считаются
-          </p>
+          <p className="mt-1 text-sm text-muted">Время — Душанбе · ваши посещения не считаются</p>
         </div>
         <nav aria-label="Период" className="flex flex-wrap gap-1.5">
           {PERIODS.map((p) => (
@@ -206,6 +164,8 @@ export default async function StatsPage({ searchParams }: { searchParams: Promis
           ))}
         </nav>
       </div>
+
+      <LiveBlock initial={live} />
 
       <section aria-label="Главное" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Kpi label="Посетители" value={fmt(cur.visitors)} cur={cur.visitors} prev={prev.visitors} />

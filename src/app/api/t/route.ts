@@ -7,7 +7,7 @@ import { lookupGeo } from "@/lib/analytics/geo";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const TYPES = new Set(["view", "click", "form_start", "booking_sent", "stage"]);
+const TYPES = new Set(["view", "click", "form_start", "booking_sent", "stage", "ping"]);
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp\/|telegrambot|python|curl|wget/i;
 const ID = /^[a-z0-9]{6,40}$/i;
 const str = (v: unknown, max: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   if (!ua || BOT.test(ua)) return none();
 
   const ip = clientIp(request.headers);
-  if (!rateLimit(`t:${ip}`, 120, 10 * 60 * 1000).ok) return none();
+  if (!rateLimit(`t:${ip}`, 300, 10 * 60 * 1000).ok) return none();
 
   const raw = (await request.text().catch(() => "")).slice(0, 2000);
   let b: Record<string, unknown>;
@@ -67,6 +67,12 @@ export async function POST(request: Request) {
         },
       })
       .catch(() => {});
+    // Отметки «ещё на сайте» нужны только для «Сейчас на сайте» — старше двух суток удаляем
+    if (type === "ping" && Math.random() < 0.01) {
+      await prisma.siteEvent
+        .deleteMany({ where: { type: "ping", at: { lt: new Date(Date.now() - 2 * 24 * 3600_000) } } })
+        .catch(() => {});
+    }
   });
 
   return none();
